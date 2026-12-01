@@ -1,6 +1,6 @@
 # EasyPeeze Technologies - llms-full.txt
 
-Generated: 2026-11-28
+Generated: 2026-12-01
 Source: https://easypeezetech.com/
 Index: https://easypeezetech.com/llms.txt
 
