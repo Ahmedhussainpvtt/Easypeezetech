@@ -256,4 +256,69 @@ for (const name of ['CNAME', '.nojekyll']) {
   if (existsSync(src)) copyFileSync(src, join(dist, name))
 }
 
+// Fail closed: GitHub Pages folders without index.html → 301 → 404 (GSC Redirect error).
+{
+  const { readdirSync, writeFileSync: writeStub } = await import('node:fs')
+  const skip = new Set(['.git', '.github', 'node_modules'])
+  const map = {
+    '/assets/': '/',
+    '/images/': '/',
+    '/fonts/': '/',
+    '/models/': '/',
+  }
+  function redirectFor(urlDir) {
+    const keys = Object.keys(map).sort((a, b) => b.length - a.length)
+    for (const key of keys) {
+      if (urlDir === key || urlDir.startsWith(key)) return map[key]
+    }
+    return '/'
+  }
+  function orphans(current, list = []) {
+    let entries
+    try {
+      entries = readdirSync(current, { withFileTypes: true })
+    } catch {
+      return list
+    }
+    const hasIndex = entries.some((e) => e.isFile() && e.name.toLowerCase() === 'index.html')
+    const kids = entries.filter((e) => !skip.has(e.name) && !e.name.startsWith('.'))
+    if (!hasIndex && kids.length > 0 && current !== dist) {
+      const rel = current.slice(dist.length).replace(/\\/g, '/').replace(/^\/?/, '/').replace(/\/?$/, '/')
+      list.push(rel === '//' ? '/' : rel)
+    }
+    for (const ent of kids) {
+      if (ent.isDirectory()) orphans(join(current, ent.name), list)
+    }
+    return list
+  }
+  let missing = orphans(dist)
+  for (const urlDir of missing) {
+    const targetPath = redirectFor(urlDir)
+    const targetAbs = SITE + (targetPath === '/' ? '/' : targetPath.replace(/\/?$/, '/'))
+    const dir = join(dist, urlDir.replace(/^\//, '').replace(/\/$/, ''))
+    writeStub(
+      join(dir, 'index.html'),
+      `<!DOCTYPE html>\n<html lang="en-IN"><head>\n<meta charset="utf-8" />\n<meta name="robots" content="noindex" />\n<link rel="canonical" href="${targetAbs}" />\n<meta http-equiv="refresh" content="0; url=${targetAbs}" />\n<title>Moved</title>\n</head><body><p><a href="${targetAbs}">Continue</a></p></body></html>\n`,
+      'utf8',
+    )
+    console.log(`dir-index stub: ${urlDir} → ${targetPath}`)
+  }
+  missing = orphans(dist)
+  if (missing.length) {
+    throw new Error(
+      `Orphan public folders without index.html (GSC Redirect error risk): ${missing.join(', ')}. See .cursor/rules/static-site-gsc-hygiene.mdc`,
+    )
+  }
+  if (!existsSync(join(dist, 'services', 'index.html'))) {
+    throw new Error('dist/services/index.html missing - /services must be a real hub, not 301→404')
+  }
+  const nf = readFileSync(join(dist, '404.html'), 'utf8')
+  if (!/name="robots" content="[^"]*noindex/i.test(nf)) {
+    throw new Error('404.html must be noindex')
+  }
+  if (/rel="canonical" href="[^"]*\/404\.html/i.test(nf)) {
+    throw new Error('404.html must not self-canonical')
+  }
+}
+
 console.log(`SEO build: wrote ${written} HTML pages + sitemap (${routes.length} urls)`)
