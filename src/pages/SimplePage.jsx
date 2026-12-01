@@ -162,7 +162,7 @@ export function Pricing() {
             <MagneticButton to="/contact" className="btn btn-primary">
               Get a scoped quote
             </MagneticButton>
-            <MagneticButton to="/services/web-development" className="btn btn-ghost">
+            <MagneticButton to="/services/" className="btn btn-ghost">
               Browse services
             </MagneticButton>
           </div>

@@ -87,7 +87,7 @@ export default function Header() {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.04 * i }}
                     >
-                      <Link to={`/services/${s.slug}`}>
+                      <Link to={`/services/${s.slug}/`}>
                         <span className="nav-drop-title">{s.title}</span>
                         <span className="nav-drop-desc">{s.desc}</span>
                       </Link>
@@ -127,7 +127,7 @@ export default function Header() {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.04 * i }}
                     >
-                      <Link to={r.to.replace(/\/$/, '') || '/'}>
+                      <Link to={r.to.endsWith('/') ? r.to : `${r.to}/`}>
                         <span className="nav-drop-title">{r.title}</span>
                         <span className="nav-drop-desc">{r.desc}</span>
                       </Link>
@@ -138,10 +138,10 @@ export default function Header() {
             </AnimatePresence>
           </li>
           <li>
-            <NavLink to="/pricing">Pricing</NavLink>
+            <NavLink to="/pricing/">Pricing</NavLink>
           </li>
           <li>
-            <NavLink to="/about">About</NavLink>
+            <NavLink to="/about/">About</NavLink>
           </li>
         </ul>
       </div>

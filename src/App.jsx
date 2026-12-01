@@ -100,6 +100,7 @@ export default function App() {
             <Route path="faq/:slug" element={<Page mod={faq} name="FaqTopic" />} />
             <Route path="glossary" element={<Page mod={glossary} name="GlossaryHub" />} />
             <Route path="glossary/:slug" element={<Page mod={glossary} name="GlossaryTerm" />} />
+            <Route path="services" element={<Page mod={service} name="ServicesHub" />} />
             <Route path="services/:slug" element={<Page mod={service} name="ServiceRoute" />} />
             <Route path="*" element={<Page mod={simple} name="NotFound" />} />
           </Routes>

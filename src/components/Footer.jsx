@@ -8,30 +8,33 @@ import { stagger, fadeUp } from '../motion'
 const GROUPS = [
   {
     title: 'Services',
-    links: SERVICES.map((s) => ({ label: s.title, to: `/services/${s.slug}` })),
+    links: [
+      { label: 'All services', to: '/services/' },
+      ...SERVICES.map((s) => ({ label: s.title, to: `/services/${s.slug}/` })),
+    ],
   },
   {
     title: 'Resources',
     links: [
-      { label: 'Blog', to: '/blog' },
-      { label: 'Glossary', to: '/glossary' },
-      { label: 'FAQs', to: '/faq' },
+      { label: 'Blog', to: '/blog/' },
+      { label: 'Glossary', to: '/glossary/' },
+      { label: 'FAQs', to: '/faq/' },
     ],
   },
   {
     title: 'Company',
     links: [
-      { label: 'About', to: '/about' },
-      { label: 'Pricing', to: '/pricing' },
-      { label: 'Contact us', to: '/contact' },
+      { label: 'About', to: '/about/' },
+      { label: 'Pricing', to: '/pricing/' },
+      { label: 'Contact us', to: '/contact/' },
       { label: 'Book a call', href: BOOKING_URL },
     ],
   },
 ]
 
 const LEGAL = [
-  { label: 'Privacy policy', to: '/privacy' },
-  { label: 'Terms', to: '/terms' },
+  { label: 'Privacy policy', to: '/privacy/' },
+  { label: 'Terms', to: '/terms/' },
 ]
 
 function SocialIcon({ id }) {

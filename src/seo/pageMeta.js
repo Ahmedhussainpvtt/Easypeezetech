@@ -168,6 +168,13 @@ export function metaForPath(pathname) {
         'software glossary, SEO glossary, GEO meaning, AEO meaning, custom software definition, mobile app development meaning',
       crawl: crawlGlossaryHub(),
     },
+    '/services': {
+      title: `Services | Websites, Apps, Custom Software, SEO | ${BRAND}`,
+      desc: `Browse ${BRAND} services: website development, mobile apps, custom software, desktop apps, SEO, AEO, GEO and workflow automation for India and worldwide.`,
+      keywords:
+        'software development services India, website development company, mobile app development, custom software, SEO AEO GEO services',
+      crawl: crawlServicesHub(),
+    },
   }
 
   if (staticPages[path]) {
@@ -288,12 +295,18 @@ export function allSeoRoutes() {
     '/terms',
     '/faq',
     '/glossary',
+    '/services',
     ...SERVICES.map((s) => `/services/${s.slug}`),
     ...SERVICE_SLUGS.map((s) => `/services/${s}`),
     ...faqData.topics.map((t) => `/faq/${t.slug}`),
     ...glossaryTerms.map((t) => `/glossary/${t.slug}`),
   ]
   return [...new Set(routes)]
+}
+
+function crawlServicesHub() {
+  return `<h1>Services</h1><p>Website development, mobile apps, custom software, desktop apps, SEO, AEO, GEO and workflow automation.</p>
+<ul>${SERVICES.map((s) => `<li><a href="/services/${s.slug}/">${esc(s.title)}</a> - ${esc(s.desc)}</li>`).join('')}</ul>`
 }
 
 export function articleJsonLd(post, url, image) {

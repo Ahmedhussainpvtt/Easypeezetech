@@ -84,7 +84,7 @@ export function BlogHub() {
 export function BlogPost() {
   const { slug } = useParams()
   const post = getPost(slug)
-  if (!post) return <Navigate to="/blog" replace />
+  if (!post) return <Navigate to="/blog/" replace />
 
   const related = relatedPosts(post.slug)
   const toc = post.sections.map((s) => s.h2)

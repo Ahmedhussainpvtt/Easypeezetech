@@ -3,16 +3,63 @@ import { motion } from 'framer-motion'
 import Reveal from '../components/Reveal'
 import MagneticButton from '../components/MagneticButton'
 import { getService } from '../data/services'
-import { serviceImg, BOOKING_URL } from '../data/site'
+import { SERVICES, serviceImg, BOOKING_URL } from '../data/site'
 import CalendarIcon from '../components/CalendarIcon'
 import PageHero from '../components/PageHero'
 import { isFirstLoad } from '../firstLoad'
 import { fadeUp, fadeLeft, fadeRight, scaleIn, stagger } from '../motion'
 
+export function ServicesHub() {
+  return (
+    <>
+      <PageHero>
+        <div className="container">
+          <Reveal className="section-kicker">Services</Reveal>
+          <Reveal as="h1">Software, apps, websites and visibility</Reveal>
+          <Reveal as="p">
+            Pick a service page for scope, process and starting prices. Every engagement is quoted in
+            writing after a short discovery call.
+          </Reveal>
+        </div>
+      </PageHero>
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <motion.div
+            className="bento"
+            variants={stagger(0.06)}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.1 }}
+          >
+            {SERVICES.map((s, i) => (
+              <motion.div
+                key={s.slug}
+                className={`bento-tile${i === 0 ? ' bento-lg' : ''}`}
+                variants={scaleIn}
+              >
+                <Link to={`/services/${s.slug}/`} className="bento-tile-link">
+                  <span className="bento-num">0{i + 1}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.desc}</p>
+                  <span className="bento-go">Explore</span>
+                </Link>
+              </motion.div>
+            ))}
+          </motion.div>
+          <p className="section-note" style={{ marginTop: '2rem' }}>
+            Not sure where to start? <Link to="/contact/">Contact us</Link> or{' '}
+            <Link to="/pricing/">see starting prices</Link>.
+          </p>
+        </div>
+      </section>
+    </>
+  )
+}
+
 export function ServiceRoute() {
   const { slug } = useParams()
   const clean = (slug || '').replace(/\/$/, '')
-  if (!getService(clean)) return <Navigate to="/" replace />
+  if (!getService(clean)) return <Navigate to="/services/" replace />
   return <ServicePage slug={clean} />
 }
 

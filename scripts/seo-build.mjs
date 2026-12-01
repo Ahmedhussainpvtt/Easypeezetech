@@ -63,6 +63,22 @@ function inject(html, meta, appHtml = '') {
   } else {
     out = out.replace('</title>', `</title>\n    <link rel="canonical" href="${meta.canonical}" />`)
   }
+  if (meta.robots) {
+    if (/name="robots"/.test(out)) {
+      out = out.replace(
+        /<meta name="robots" content="[^"]*"\s*\/?>/,
+        `<meta name="robots" content="${escAttr(meta.robots)}" />`,
+      )
+    } else {
+      out = out.replace('</title>', `</title>\n    <meta name="robots" content="${escAttr(meta.robots)}" />`)
+    }
+    if (/name="googlebot"/.test(out)) {
+      out = out.replace(
+        /<meta name="googlebot" content="[^"]*"\s*\/?>/,
+        `<meta name="googlebot" content="${escAttr(meta.robots)}" />`,
+      )
+    }
+  }
   out = out.replace(/property="og:title" content="[^"]*"/, `property="og:title" content="${escAttr(meta.title)}"`)
   out = out.replace(/property="og:description" content="[^"]*"/, `property="og:description" content="${escAttr(meta.desc)}"`)
   out = out.replace(/property="og:url" content="[^"]*"/, `property="og:url" content="${meta.canonical}"`)
@@ -113,8 +129,17 @@ for (const route of routes) {
   written += 1
 }
 
-// SPA fallback: no prerendered markup, the client renders whatever route it lands on
-writeFileSync(join(dist, '404.html'), inject(template, metaForPath('/')), 'utf8')
+// SPA fallback for unknown paths. Must stay noindex so Google does not treat
+// /404.html as a second homepage (same body as /, indexable, soft-duplicate).
+const notFoundMeta = {
+  ...metaForPath('/'),
+  title: `Page not found | EasyPeeze Technologies`,
+  desc: 'That page is missing. Open the homepage or browse services on EasyPeeze Technologies.',
+  canonical: `${SITE}/`,
+  robots: 'noindex, follow',
+  crawlHtml: '<h1>Page not found</h1><p><a href="/">Home</a> · <a href="/services/">Services</a></p>',
+}
+writeFileSync(join(dist, '404.html'), inject(template, notFoundMeta), 'utf8')
 
 // Sitemap
 const today = new Date().toISOString().slice(0, 10)
@@ -131,46 +156,68 @@ writeFileSync(join(dist, 'sitemaps.xml'), sitemap, 'utf8')
 const robots = `User-agent: *
 Allow: /
 Disallow: /pay/
+Disallow: /index.html
+Disallow: /*/index.html
 
 User-agent: Bingbot
 Allow: /
 Disallow: /pay/
+Disallow: /index.html
+Disallow: /*/index.html
 
 User-agent: Googlebot
 Allow: /
 Disallow: /pay/
+Disallow: /index.html
+Disallow: /*/index.html
 
 User-agent: GPTBot
 Allow: /
 Disallow: /pay/
+Disallow: /index.html
+Disallow: /*/index.html
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /pay/
+Disallow: /index.html
+Disallow: /*/index.html
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /pay/
+Disallow: /index.html
+Disallow: /*/index.html
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /pay/
+Disallow: /index.html
+Disallow: /*/index.html
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /pay/
+Disallow: /index.html
+Disallow: /*/index.html
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /pay/
+Disallow: /index.html
+Disallow: /*/index.html
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /pay/
+Disallow: /index.html
+Disallow: /*/index.html
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /pay/
+Disallow: /index.html
+Disallow: /*/index.html
 
 Sitemap: ${SITE}/sitemap.xml
 # LLMs: ${SITE}/llms.txt

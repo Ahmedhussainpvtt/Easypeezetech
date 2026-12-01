@@ -26,7 +26,7 @@ export function moduleForPath(pathname = '/') {
   if (p === '') return null
   if (p.startsWith('faq')) return modules.faq
   if (p.startsWith('glossary')) return modules.glossary
-  if (p.startsWith('services/')) return modules.service
+  if (p === 'services' || p.startsWith('services/')) return modules.service
   if (p === 'blog' || p.startsWith('blog/')) return modules.blog
   return modules.simple
 }
