@@ -3,6 +3,202 @@ export const BLOG_AUTHOR = 'EasyPeeze Technologies'
 
 const posts = [
   {
+    slug: 'generative-engine-optimization-india-software-2026',
+    title: 'Generative Engine Optimization for Indian Software Companies in 2026',
+    date: '2026-12-02',
+    updated: '2026-12-02',
+    desc: 'A practical GEO checklist for Indian SaaS and software firms: answer-first pages, India-specific facts, FAQ schema discipline, and what Google actually says about AI search.',
+    keywords:
+      'generative engine optimization India, GEO SaaS India, AI Overviews SEO India, AEO software company',
+    image: 'services/seo-hero.jpg',
+    imageAlt: 'Generative engine optimization planning for Indian software companies',
+    sections: [
+      {
+        h2: 'GEO is still SEO, with sharper pages',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Buyers now ask ChatGPT, Perplexity and Google AI Overviews which Indian agency or SaaS to hire. Google Search Central is blunt: there is no special AI-only ranking file. Generative features still pull from the normal Search index. If a page is not crawlable, accurate and answer-shaped, it will not be cited. GEO and AEO are useful labels for that work, not a replacement for technical SEO.',
+          },
+        ],
+      },
+      {
+        h2: 'What Indian software buyers ask engines',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Prompts carry category, company size, price ceiling, GST, UPI, TDS, WhatsApp, Tally and compliance. If your site only says "enterprise-grade digital transformation", the engine borrows someone else\'s description of you. Publish plain pages for pricing model, use cases, integrations and trust.',
+          },
+          {
+            type: 'ul',
+            items: [
+              'Pricing page in HTML with currency and whether GST is included.',
+              'One use-case page per buyer sentence, not per slogan.',
+              'Integration pages that name Tally, Zoho, WhatsApp or bank rails you actually support.',
+              'A trust page with real certifications, data location and DPDP posture.',
+            ],
+          },
+        ],
+      },
+      {
+        h2: 'FAQ schema without the duplicate trap',
+        blocks: [
+          {
+            type: 'p',
+            text: 'FAQPage JSON-LD helps when the questions are unique, visible on the page and specific. Templated city-page FAQs with the same five answers swapped by city name get ignored or hurt. Hand-write question pools per service. Date claims. Link to proof.',
+          },
+        ],
+      },
+      {
+        h2: 'India-specific facts engines can quote',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Say you accept UPI and issue GST invoices when that is true. Say where production data lives. Say who owns source code after handover. Vague global copy loses to a competitor who states INR pricing and Play Store delivery clearly.',
+          },
+        ],
+      },
+      {
+        h2: 'A two-week GEO starter for SMEs',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Fix crawl errors, sitemap and Core Web Vitals on money pages.',
+              'Rewrite the top three service pages with a direct answer in the first 60 words.',
+              'Ship eight unique FAQs per core service with matching on-page accordion.',
+              'Add Organization and, for products, SoftwareApplication facts you can defend.',
+              'Optional llms.txt that points at pricing, FAQ and trust URLs (helpful for some agents; Google says it does not require it).',
+            ],
+          },
+        ],
+      },
+      {
+        h2: 'Conclusion',
+        blocks: [
+          {
+            type: 'p',
+            text: 'GEO for Indian software companies is answer-first publishing plus clean technical SEO. EasyPeeze Technologies builds that into sites and content hubs: schema, topic FAQs, weekly demos and pages buyers and engines can both cite.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      [
+        'Is GEO different from SEO?',
+        'Same foundation. GEO focuses on being quotable in AI answers, which still depends on indexed, accurate pages.',
+      ],
+      [
+        'Do I need llms.txt?',
+        'Optional. Some agents use it. Google Search does not require it for AI features.',
+      ],
+      [
+        'Should every page have FAQ schema?',
+        'No. Only pages with unique, visible Q&A. Avoid cloned FAQ blocks across hundreds of URLs.',
+      ],
+      [
+        'What should Indian SaaS publish first?',
+        'Pricing model, one sharp use case, integrations you truly support, and a trust page.',
+      ],
+    ],
+  },
+  {
+    slug: 'faq-pages-ai-search-citations-india',
+    title: 'FAQ Pages That AI Search Actually Cites (India Playbook)',
+    date: '2026-12-03',
+    updated: '2026-12-03',
+    desc: 'How Indian software and service companies write FAQ hubs that survive duplicate detection and get pulled into AI answers and classic rich results.',
+    keywords:
+      'FAQ schema India, FAQPage SEO, AI search citations, AEO FAQ India, software company FAQ',
+    image: 'services/seo-hero.jpg',
+    imageAlt: 'FAQ page structure for AI search citations',
+    sections: [
+      {
+        h2: 'Engines cite answers, not slogans',
+        blocks: [
+          {
+            type: 'p',
+            text: 'When someone asks how much a Flutter MVP costs in India, or whether a vendor hands over source code, generative systems look for a short, checkable answer on a crawlable page. A FAQ hub with real questions beats a homepage paragraph that says "transparent pricing" and stops there.',
+          },
+        ],
+      },
+      {
+        h2: 'Write questions the way buyers type them',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Include India, INR, GST, UPI, DPDP or Play Store when that is the intent.',
+              'Prefer "How much does X cost in India?" over "Our pricing philosophy".',
+              'Answer in the first sentence, then add conditions.',
+              'Keep one primary answer per URL cluster so you are not contradicting yourself across blogs.',
+            ],
+          },
+        ],
+      },
+      {
+        h2: 'Unique pools beat programmatic clones',
+        blocks: [
+          {
+            type: 'p',
+            text: 'If 400 city pages share the same five answers with the city name swapped, FAQ rich results and AI grounding both suffer. Build a pool of unique Q&As per service, then pick a deterministic subset per page if you must scale. Every answer should mention a real constraint, range or process step.',
+          },
+        ],
+      },
+      {
+        h2: 'Technical checklist',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Visible HTML accordion matching the FAQPage JSON-LD exactly.',
+              'No long-dash characters or keyword stuffing in answers.',
+              'Internal links from FAQs to service, pricing and contact pages.',
+              'Update dates when prices or product facts change.',
+              'Indexable URLs with a clean sitemap entry.',
+            ],
+          },
+        ],
+      },
+      {
+        h2: 'Where EasyPeeze Technologies puts FAQs',
+        blocks: [
+          {
+            type: 'p',
+            text: 'We ship topic hubs under /faq/ with schema, cross-links and llms-oriented summaries, then keep service pages answer-first. That is the same system we use on easypeezetech.com so AI and classic search share one source of truth.',
+          },
+        ],
+      },
+      {
+        h2: 'Conclusion',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Cited FAQs are specific, unique and maintained. Treat them like product docs for buyers and machines, not like footer decoration.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      [
+        'How many FAQs per page?',
+        'Enough to cover the real objections, usually 6 to 12 unique pairs. Quality beats a dump of 40 thin answers.',
+      ],
+      [
+        'Can blogs replace FAQ hubs?',
+        'Blogs help depth. Hubs help retrieval. Use both and keep facts aligned.',
+      ],
+      [
+        'Do FAQs need authors?',
+        'A clear organization author and update date help trust. Invented expert personas do not.',
+      ],
+      [
+        'What is a quick win this week?',
+        'Pick your top service page, add eight buyer questions with first-sentence answers, and match the JSON-LD to the HTML.',
+      ],
+    ],
+  },
+  {
     slug: 'fixed-price-vs-time-materials-india',
     title: 'Fixed Price vs Time and Materials for Indian Software Projects',
     date: '2026-12-01',

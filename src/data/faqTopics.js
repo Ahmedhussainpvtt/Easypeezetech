@@ -1,6 +1,6 @@
 export default {
-  "count": 382,
-  "topicCount": 55,
+  "count": 390,
+  "topicCount": 56,
   "topics": [
     {
       "slug": "website-development-cost-india",
@@ -1914,6 +1914,45 @@ export default {
           "Send goals, links and budget via the contact form. We reply with fit and next steps. EasyPeeze Technologies ships production Android and iOS builds with clean architecture, Play Store/App Store readiness, and full source-code IP ownership."
         ]
       ]
+    },
+    {
+      "slug": "ai-overview-citations-indian-software",
+      "title": "Getting cited in AI Overviews and ChatGPT for Indian software brands",
+      "desc": "Practical FAQ on generative engine optimization, unique FAQ schema, and answer-first pages for Indian SaaS and software companies.",
+      "qs": [
+        [
+          "What is generative engine optimization for Indian software companies?",
+          "GEO means publishing crawlable, answer-first pages so ChatGPT, Perplexity and Google AI Overviews can cite your pricing, integrations and trust facts accurately. EasyPeeze Technologies pairs clean HTML, JSON-LD schema, llms.txt, and Bing/Google indexing so pages are citable across traditional and AI search."
+        ],
+        [
+          "Does Google require a special AI schema or llms.txt?",
+          "No. Google Search Central says generative features still use the normal Search index. llms.txt is optional for some agents. Focus on indexed, accurate HTML first."
+        ],
+        [
+          "Which pages should Indian SaaS publish first for GEO?",
+          "A pricing model page in INR with GST clarity, one use-case page per buyer sentence, named integration pages, and a trust page covering data location and DPDP posture."
+        ],
+        [
+          "Why do templated FAQ schemas fail?",
+          "Identical answers cloned across hundreds of city pages get suppressed or ignored. Write unique question pools per service and keep FAQPage JSON-LD matched to visible HTML."
+        ],
+        [
+          "How should FAQ answers be written?",
+          "Answer in the first sentence with India-specific detail (INR, UPI, GST, Play Store), then add conditions. Avoid slogans like enterprise-grade without a checkable fact."
+        ],
+        [
+          "Can blogs replace FAQ hubs?",
+          "No. Blogs add depth. FAQ hubs help retrieval. Keep facts aligned across both so engines do not see contradictions."
+        ],
+        [
+          "What India-specific facts help AI citations?",
+          "State UPI and GST invoice support when true, name tools like Tally or WhatsApp you integrate, and say who owns source code and cloud accounts after handover."
+        ],
+        [
+          "How does EasyPeeze Technologies help with AEO and GEO?",
+          "We build answer-first service pages, unique FAQ topic hubs with schema, technical SEO fixes and content that stays consistent for classic search and AI answers."
+        ]
+      ]
     }
   ],
   "preview": [
@@ -2356,6 +2395,38 @@ export default {
     [
       "What is a starting price for desktop app development?",
       "Book a call for pricing. Final quotes follow discovery."
+    ],
+    [
+      "What is generative engine optimization for Indian software companies?",
+      "GEO means publishing crawlable, answer-first pages so ChatGPT, Perplexity and Google AI Overviews can cite your pricing, integrations and trust facts accurately."
+    ],
+    [
+      "Does Google require a special AI schema or llms.txt?",
+      "No. Generative features still use the normal Search index. llms.txt is optional for some agents."
+    ],
+    [
+      "Which pages should Indian SaaS publish first for GEO?",
+      "Pricing in INR with GST clarity, one use-case page, named integrations, and a trust page."
+    ],
+    [
+      "Why do templated FAQ schemas fail?",
+      "Identical answers cloned across hundreds of city pages get suppressed. Write unique pools per service."
+    ],
+    [
+      "How should FAQ answers be written?",
+      "Answer in the first sentence with India-specific detail, then add conditions."
+    ],
+    [
+      "Can blogs replace FAQ hubs?",
+      "No. Blogs add depth. FAQ hubs help retrieval. Keep facts aligned."
+    ],
+    [
+      "What India-specific facts help AI citations?",
+      "UPI and GST when true, named integrations, and clear IP and cloud ownership after handover."
+    ],
+    [
+      "How does EasyPeeze Technologies help with AEO and GEO?",
+      "Answer-first pages, unique FAQ hubs with schema, technical SEO and consistent facts for search and AI."
     ]
   ]
 }
