@@ -95,6 +95,11 @@ export default function ServicePage({ slug }) {
             </motion.div>
             <motion.h1 variants={fadeLeft}>{s.h1}</motion.h1>
             <motion.p variants={fadeUp}>{s.desc}</motion.p>
+            {s.startsFrom ? (
+              <motion.p className="service-starts" variants={fadeUp}>
+                <Link to="/pricing/">Starts from {s.startsFrom}</Link>
+              </motion.p>
+            ) : null}
             <motion.div className="hero-cta" style={{ marginTop: '1.75rem' }} variants={fadeUp}>
               <MagneticButton to="/contact" className="btn btn-primary">
                 Get a project quote

@@ -436,6 +436,22 @@ a.nav-cta {
   filter: brightness(1.06);
 }
 
+.nav-links > li > a.nav-cta-ghost {
+  background: transparent !important;
+  color: var(--text) !important;
+  -webkit-text-fill-color: var(--text) !important;
+  border: 1px solid var(--line-strong);
+  box-shadow: none;
+}
+
+.nav-links > li > a.nav-cta-ghost:hover,
+.nav-links > li > a.nav-cta-ghost:focus {
+  color: var(--text) !important;
+  -webkit-text-fill-color: var(--text) !important;
+  filter: none;
+  border-color: rgba(var(--blue-rgb), 0.45);
+}
+
 .nav-toggle {
   display: none;
   width: 40px;
@@ -1152,6 +1168,24 @@ a.nav-cta {
 
 .bento-tile:hover .bento-go::after {
   transform: translateX(4px);
+}
+
+.bento-tile:has(.bento-starts) .bento-tile-link {
+  height: auto;
+  min-height: 0;
+}
+
+.bento-starts {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  font-weight: 700;
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.bento-starts:hover {
+  text-decoration: underline;
 }
 
 /* ---------- PAGE INTRO + SECTION SPY ---------- */
@@ -2360,6 +2394,25 @@ html.js-ready .band-visual.is-in {
   object-fit: cover;
 }
 
+.page-hero p.service-starts {
+  margin: 0.85rem 0 0;
+  max-width: none;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--brand-blue-deep);
+}
+
+.page-hero p.service-starts a {
+  color: var(--brand-blue-deep);
+  text-decoration: none;
+}
+
+.page-hero p.service-starts a:hover {
+  text-decoration: underline;
+}
+
 .service-split {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
@@ -3388,7 +3441,7 @@ body::after {
   .nav-links.is-open { display: flex; }
   .logo-name { font-size: 1rem; }
   .logo-sub { font-size: 0.6rem; letter-spacing: 0.05em; }
-  .nav-cta { width: fit-content; }
+  .nav-links.is-open > li > a.nav-cta { width: 100%; margin: 0.25rem 0; }
   .has-dropdown {
     width: 100%;
   }
@@ -3521,5 +3574,155 @@ body::after {
   html.has-cursor,
   html.has-cursor * {
     cursor: auto !important;
+  }
+}
+
+.home-steps article {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.proof-strip {
+  padding: 0.35rem 0 0.5rem;
+}
+
+.proof-strip ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.proof-strip li {
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  padding: 0.9rem 0.6rem;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.help-grid,
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.help-card,
+.shot-card a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  height: 100%;
+  padding: 1.2rem;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+}
+
+.help-card h3,
+.shot-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.help-card span {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.shot-card p {
+  color: var(--muted);
+  font-weight: 400;
+  margin: 0;
+}
+
+.shot-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.apps-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.apps-brand img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.apps-brand .section-title {
+  margin: 0;
+}
+
+.home-contact {
+  max-width: 640px;
+}
+
+.review-banner {
+  margin: 1.25rem 0 0;
+}
+
+.review-banner a {
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(var(--teal-rgb), 0.35);
+  background: rgba(var(--teal-rgb), 0.08);
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.review-banner a:hover {
+  border-color: rgba(var(--blue-rgb), 0.45);
+}
+
+.check-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.15rem;
+  color: var(--muted);
+}
+
+.check-list li + li {
+  margin-top: 0.4rem;
+}
+
+@media (max-width: 960px) {
+  .proof-strip ul,
+  .help-grid,
+  .work-grid,
+  .apps-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .proof-strip ul,
+  .help-grid,
+  .work-grid,
+  .apps-grid {
+    grid-template-columns: 1fr;
   }
 }

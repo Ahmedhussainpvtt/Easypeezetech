@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { SERVICES, RESOURCES, asset } from '../data/site'
+import { SERVICES, RESOURCES, asset, BOOKING_URL } from '../data/site'
 import { isFirstLoad } from '../firstLoad'
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
@@ -142,6 +142,16 @@ export default function Header() {
           </li>
           <li>
             <NavLink to="/about/">About</NavLink>
+          </li>
+          <li>
+            <NavLink to="/contact/" className="nav-cta">
+              Get a free quote
+            </NavLink>
+          </li>
+          <li>
+            <a className="nav-cta nav-cta-ghost" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+              Book a call
+            </a>
           </li>
         </ul>
       </div>

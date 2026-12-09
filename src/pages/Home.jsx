@@ -12,6 +12,7 @@ import {
 import Reveal from '../components/Reveal'
 import MagneticButton from '../components/MagneticButton'
 import CalendarIcon from '../components/CalendarIcon'
+import ContactForm from '../components/ContactForm'
 import Terminal from '../components/Terminal'
 import HeroTitle from '../components/HeroTitle'
 import FloatingBits from '../components/FloatingBits'
@@ -28,6 +29,7 @@ import {
   SERVICES,
   HOME_FAQS,
   BOOKING_URL,
+  asset,
 } from '../data/site'
 import {
   fadeUp,
@@ -37,6 +39,34 @@ import {
   stagger,
   cardHover,
 } from '../motion'
+
+// Testimonials stay off so visitors and search engines never see this section.
+// To turn it on, add real approved client quotes to TESTIMONIALS as { quote, name },
+// then set SHOW_TESTIMONIALS to true. Do not add sample quotes or invented names.
+const SHOW_TESTIMONIALS = false
+const TESTIMONIALS = []
+
+function Testimonials() {
+  if (!SHOW_TESTIMONIALS || TESTIMONIALS.length === 0) return null
+  return (
+    <section className="section" id="testimonials">
+      <div className="container">
+        <Reveal className="section-kicker">Clients</Reveal>
+        <Reveal className="section-title" as="h2">
+          What clients say
+        </Reveal>
+        <div className="price-grid">
+          {TESTIMONIALS.map((item) => (
+            <article className="price-card" key={item.name}>
+              <p>{item.quote}</p>
+              <h3>{item.name}</h3>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
 
 const chips = [
   ['custom software development company India', '/services/custom-software'],
@@ -138,7 +168,164 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="proof-strip" aria-label="Proof points">
+        <div className="container">
+          <ul>
+            <li>Live in 7 days</li>
+            <li>SEO, AEO and GEO ready</li>
+            <li>Fixed starting prices</li>
+            <li>Based in Hyderabad</li>
+          </ul>
+        </div>
+      </section>
+
       <ScrollMarquee items={MARQUEE} />
+
+      <section className="section" id="who-we-help">
+        <div className="container">
+          <Reveal className="section-title" as="h2">
+            Who we help
+          </Reveal>
+          <div className="help-grid">
+            {[
+              'Small shops and restaurants',
+              'Clinics and salons',
+              'Startups',
+              'Growing businesses',
+            ].map((name) => (
+              <Link key={name} className="help-card" to="/contact/">
+                <h3>{name}</h3>
+                <span>Contact us</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="how-it-works" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <Reveal className="section-title" as="h2">
+            How it works
+          </Reveal>
+          <div className="process-steps home-steps">
+            {['Tell us what you need', 'Get a fixed quote', 'We build it', 'You go live'].map((step) => (
+              <article key={step}>
+                <h3>{step}</h3>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="our-apps" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div className="apps-brand">
+            <img src={asset('apps/eazy-peeze-logo.webp')} width="72" height="72" alt="Eazy Peeze Apps" />
+            <div>
+              <Reveal className="section-kicker">Eazy Peeze Apps</Reveal>
+              <Reveal className="section-title" as="h2">
+                Our apps
+              </Reveal>
+            </div>
+          </div>
+          <div className="apps-grid">
+            <article className="shot-card">
+              <a href="https://easypeeze.com" target="_blank" rel="noopener noreferrer">
+                <img
+                  src={asset('apps/pdf-buddy.webp')}
+                  alt="Pdf Buddy offline PDF editor on a Windows laptop"
+                  width="960"
+                  height="640"
+                />
+                <h3>Pdf Buddy</h3>
+                <p>Edit PDFs on your own Windows PC. Nothing is uploaded.</p>
+              </a>
+            </article>
+            <article className="shot-card">
+              <a href="https://easypeeze.com" target="_blank" rel="noopener noreferrer">
+                <img
+                  src={asset('apps/kharch-log.webp')}
+                  alt="Kharch Log home screen on Android"
+                  width="600"
+                  height="1200"
+                />
+                <h3>Kharch Log</h3>
+                <p>An Android expense tracker that saves to your own Google Sheet.</p>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="our-work" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <Reveal className="section-title" as="h2">
+            Our work
+          </Reveal>
+          <div className="work-grid">
+            {[
+              {
+                title: 'easypeeze.com',
+                href: 'https://easypeeze.com',
+                img: 'work/easypeeze.jpg',
+                alt: 'easypeeze.com homepage',
+              },
+              {
+                title: 'easypeezetech.com',
+                href: 'https://easypeezetech.com/',
+                img: 'work/easypeezetech.jpg',
+                alt: 'easypeezetech.com homepage',
+              },
+              {
+                title: 'Pdf Buddy',
+                href: 'https://easypeeze.com',
+                img: 'apps/pdf-buddy.webp',
+                alt: 'Pdf Buddy offline PDF editor on a Windows laptop',
+              },
+              {
+                title: 'Kharch Log',
+                href: 'https://easypeeze.com',
+                img: 'apps/kharch-log.webp',
+                alt: 'Kharch Log home screen on Android',
+              },
+            ].map((item) => (
+              <article className="shot-card" key={item.title}>
+                <a href={item.href} target="_blank" rel="noopener noreferrer">
+                  <img src={asset(item.img)} alt={item.alt} />
+                  <h3>{item.title}</h3>
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="free-website-review" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <Reveal className="section-kicker">Free website review</Reveal>
+          <Reveal className="section-title" as="h2">
+            Get a free website review call.
+          </Reveal>
+          <Reveal as="p" className="section-sub">
+            Book a short call and we'll review your current website live, covering speed, mobile,
+            Google and AI search visibility, and what's stopping visitors from contacting you.
+          </Reveal>
+          <MagneticButton href={BOOKING_URL} external className="btn btn-primary">
+            <CalendarIcon />
+            Book my free review
+          </MagneticButton>
+        </div>
+      </section>
+
+      <section className="section" id="home-contact" style={{ paddingTop: 0 }}>
+        <div className="container home-contact">
+          <Reveal className="section-kicker">Contact</Reveal>
+          <Reveal className="section-title" as="h2">
+            Tell us what you need
+          </Reveal>
+          <ContactForm variant="short" source="easypeezetech.com/home" />
+        </div>
+      </section>
 
       <section className="section" id="trust" style={{ paddingTop: '2.5rem', paddingBottom: '1rem' }}>
         <div className="container">
@@ -427,6 +614,11 @@ export default function Home() {
                   <p>{s.desc}</p>
                   <span className="bento-go">Explore</span>
                 </Link>
+                {s.startsFrom ? (
+                  <Link className="bento-starts" to="/pricing/">
+                    Starts from {s.startsFrom}
+                  </Link>
+                ) : null}
               </TiltCard>
             ))}
           </motion.div>
@@ -489,6 +681,8 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      <Testimonials />
 
       <section className="section">
         <div className="container">
