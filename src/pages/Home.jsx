@@ -220,9 +220,9 @@ export default function Home() {
       <section className="section" id="our-apps" style={{ paddingTop: 0 }}>
         <div className="container">
           <div className="apps-brand">
-            <img src={asset('apps/eazy-peeze-logo.webp')} width="72" height="72" alt="Eazy Peeze Apps" />
+            <img src={asset('apps/eazy-peeze-logo.webp')} width="72" height="72" alt="Easy Peeze Apps" />
             <div>
-              <Reveal className="section-kicker">Eazy Peeze Apps</Reveal>
+              <Reveal className="apps-brand-name">Easy Peeze Apps</Reveal>
               <Reveal className="section-title" as="h2">
                 Our apps
               </Reveal>

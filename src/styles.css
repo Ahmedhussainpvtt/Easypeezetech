@@ -3676,6 +3676,14 @@ body::after {
   margin: 0;
 }
 
+.apps-brand-name {
+  color: var(--accent-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.35rem;
+}
+
 .home-contact {
   max-width: 640px;
 }
