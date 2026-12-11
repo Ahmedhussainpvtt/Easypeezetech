@@ -1,8 +1,7 @@
-import { useMemo, useState, useRef } from 'react'
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
   motion,
-  AnimatePresence,
   useScroll,
   useTransform,
   useMotionValue,
@@ -24,8 +23,7 @@ import TextScramble from '../components/TextScramble'
 import {
   TRUST,
   MARQUEE,
-  WORK,
-  PRICES,
+  PRICING_CARDS,
   SERVICES,
   HOME_FAQS,
   BOOKING_URL,
@@ -37,7 +35,6 @@ import {
   fadeRight,
   scaleIn,
   stagger,
-  cardHover,
 } from '../motion'
 
 // Testimonials stay off so visitors and search engines never see this section.
@@ -80,13 +77,8 @@ const chips = [
 ]
 
 export default function Home() {
-  const [filter, setFilter] = useState('all')
   const reduce = useReducedMotion()
   const heroRef = useRef(null)
-  const cards = useMemo(
-    () => (filter === 'all' ? WORK : WORK.filter((w) => w.cat === filter)),
-    [filter],
-  )
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
@@ -141,11 +133,10 @@ export default function Home() {
                 powerful digital solutions built around your business.
               </p>
               <div className="hero-cta hero-in" style={{ '--d': '220ms' }}>
-                <MagneticButton href={BOOKING_URL} external className="btn btn-primary btn-call">
-                  <CalendarIcon />
-                  Get a free strategy call
+                <MagneticButton to="/free-website-review/" className="btn btn-primary btn-call">
+                  Book a free website review
                 </MagneticButton>
-                <MagneticButton to="/pricing" className="btn btn-ghost">
+                <MagneticButton to="/pricing/" className="btn btn-ghost">
                   See pricing
                 </MagneticButton>
               </div>
@@ -384,119 +375,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" id="work">
-        <div className="container work-head">
-          <div>
-            <Reveal className="section-kicker">Selected work</Reveal>
-            <Reveal className="section-title" as="h2">
-              Engagements shaped like revenue problems
-            </Reveal>
-          </div>
-          <Reveal className="section-sub work-head-copy" as="p">
-            No invented Fortune-500 logos. These are the engagement patterns founders actually hire
-            us for: challenge, approach, result.
-          </Reveal>
-        </div>
-        <div className="work-filters" role="tablist" aria-label="Filter work">
-          {[
-            ['all', 'All'],
-            ['web', 'Web + SEO'],
-            ['mobile', 'Mobile'],
-            ['ops', 'Ops'],
-          ].map(([id, label]) => (
-            <motion.button
-              key={id}
-              type="button"
-              className={`work-filter${filter === id ? ' is-active' : ''}`}
-              role="tab"
-              aria-selected={filter === id}
-              onClick={() => setFilter(id)}
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.94 }}
-              layout
-            >
-              {filter === id && (
-                <motion.span
-                  className="work-filter-glow"
-                  layoutId="workFilterGlow"
-                  transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-                />
-              )}
-              <span style={{ position: 'relative', zIndex: 1 }}>{label}</span>
-            </motion.button>
-          ))}
-        </div>
-        <motion.div className="work-rail" layout>
-          <AnimatePresence mode="popLayout">
-            {cards.map((w) => (
-              <TiltCard
-                key={w.title}
-                as={motion.article}
-                className="work-card shine-sweep"
-                max={9}
-                layout
-                initial={{ opacity: 0, y: 40, scale: 0.92, filter: 'blur(8px)' }}
-                animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, scale: 0.88, y: -24, filter: 'blur(6px)', rotate: -2 }}
-                transition={{ type: 'spring', stiffness: 220, damping: 22 }}
-                whileHover="hover"
-                variants={cardHover}
-              >
-                <div className="work-meta">
-                  <span>{w.meta}</span>
-                  <span>{w.label}</span>
-                  <div className="work-tag">{w.tag}</div>
-                </div>
-                <h3>{w.title}</h3>
-                <p className="work-challenge">
-                  <strong>Challenge:</strong> {w.challenge}
-                </p>
-                <p className="work-approach">
-                  <strong>Approach:</strong> {w.approach}
-                </p>
-                <div className="work-results">
-                  {w.results.map((r, ri) => (
-                    <motion.div
-                      key={r.k}
-                      initial={{ opacity: 0, y: 12 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: ri * 0.08 }}
-                    >
-                      <strong>{r.k}</strong>
-                      <span>{r.v}</span>
-                    </motion.div>
-                  ))}
-                </div>
-                <Link className="work-link" to="/contact">
-                  Start a similar brief
-                </Link>
-              </TiltCard>
-            ))}
-          </AnimatePresence>
-          <TiltCard
-            as={motion.article}
-            className="work-card work-card-cta shine-sweep"
-            max={7}
-            layout
-            whileHover={{ scale: 1.03, y: -6 }}
-          >
-            <div className="work-meta">
-              <span>04</span>
-              <span>Your brief next</span>
-            </div>
-            <h3>Bring the constraint. We bring the plan.</h3>
-            <p>
-              Share goals, links and budget range. We reply with fit, timeline and a fixed or phased
-              path.
-            </p>
-            <MagneticButton to="/contact" className="btn btn-primary">
-              Talk to us
-            </MagneticButton>
-          </TiltCard>
-        </motion.div>
-      </section>
-
       <section className="section" id="promises">
         <div className="container">
           <Reveal className="section-kicker">What you can count on</Reveal>
@@ -531,46 +409,24 @@ export default function Home() {
 
       <section className="section" id="pricing-teaser">
         <div className="container">
-          <Reveal className="section-kicker">Transparent starting points</Reveal>
+          <Reveal className="section-kicker">Pricing</Reveal>
           <Reveal className="section-title" as="h2">
-            Pricing ranges buyers can plan around
+            Simple, honest pricing
           </Reveal>
-          <Reveal className="section-sub" as="p">
-            Agencies that hide every number lose serious buyers to shops that show a floor. Here is
-            ours. Exact quotes still depend on scope.
-          </Reveal>
-          <motion.div
-            className="price-grid"
-            variants={stagger(0.12)}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-          >
-            {PRICES.map((p) => (
-              <TiltCard
-                key={p.title}
-                as={motion.article}
-                className={`price-card shine-sweep${p.featured ? ' is-featured' : ''}`}
-                max={8}
-                variants={scaleIn}
-                whileHover={reduce ? undefined : { y: -14, scale: 1.04 }}
-              >
-                <h3>{p.title}</h3>
-                <MagneticButton href={BOOKING_URL} external className="btn btn-primary price-call">
-                  <CalendarIcon size={16} />
-                  Book a call for pricing
-                </MagneticButton>
-                <p>{p.text}</p>
-              </TiltCard>
+          <div className="price-grid">
+            {PRICING_CARDS.map((card) => (
+              <article key={card.title} className="price-card">
+                <h3>{card.title}</h3>
+                {card.lines.map((line, i) => (
+                  <p key={line} className={i === 0 ? 'from' : undefined}>
+                    {line}
+                  </p>
+                ))}
+              </article>
             ))}
-          </motion.div>
+          </div>
           <p style={{ marginTop: '1.5rem' }}>
-            <MagneticButton to="/pricing" className="btn btn-primary">
-              See full pricing
-            </MagneticButton>{' '}
-            <MagneticButton to="/contact" className="btn btn-ghost">
-              Request a fixed quote
-            </MagneticButton>
+            <Link to="/pricing/">See full pricing</Link>
           </p>
         </div>
       </section>

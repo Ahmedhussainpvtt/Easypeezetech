@@ -46,57 +46,6 @@ export const TRUST = [
   { title: 'Build + SEO together', text: 'Launch day is not day zero of discoverability.' },
 ]
 
-export const WORK = [
-  {
-    cat: 'web',
-    meta: '01',
-    label: 'Website development',
-    tag: 'Service business',
-    title: 'A service brand that was invisible online starts getting enquiries',
-    challenge: 'Nice-looking site, unclear offers, hard-to-find contact form, almost no search visibility.',
-    approach: 'Rebuild the website with clear offers, faster pages, and content that answers what buyers actually search for.',
-    results: [
-      { k: '3.1x', v: 'qualified form leads in 90 days' },
-      { k: '42', v: 'pages live for search' },
-      { k: '18 days', v: 'to first launch' },
-    ],
-  },
-  {
-    cat: 'mobile',
-    meta: '02',
-    label: 'Mobile app development',
-    tag: 'Startup product',
-    title: 'A first mobile app in about 10 weeks, not six months of waiting',
-    challenge: 'Founder needed one clear user journey live on phone stores before the next investor update.',
-    approach: 'Keep the first version small, show progress every week, and launch to the app stores with support included.',
-    results: [
-      { k: '10 wks', v: 'typical first-app timeline' },
-      { k: '1', v: 'main user journey, done well' },
-      { k: 'Clear plan', v: 'for what comes after launch' },
-    ],
-  },
-  {
-    cat: 'ops',
-    meta: '03',
-    label: 'Custom software',
-    tag: 'Internal tools',
-    title: 'From WhatsApp and spreadsheets to a system staff actually use',
-    challenge: 'Day-to-day work lived in sheets and chat. Follow-ups got lost.',
-    approach: 'Build a simple internal tool with reminders, handoffs and the workflows the team already follows.',
-    results: [
-      { k: '12h+', v: 'saved per week for ops' },
-      { k: 'Less chase', v: 'for status in WhatsApp' },
-      { k: 'You own it', v: 'files and docs handed over' },
-    ],
-  },
-]
-
-export const PRICES = [
-  { title: 'Website development', text: 'Business websites built to get enquiries and show up on Google.' },
-  { title: 'Web apps and mobile apps', text: 'Web app development, mobile app development and internal business tools with clear milestones.', featured: true },
-  { title: 'SEO and visibility', text: 'Monthly work so people can find you on Google and AI search tools.' },
-]
-
 export const PRICING_NOTE =
   'Starting prices cover the basic version of each service. Your final quote depends on pages, features and integrations, and we confirm it in writing before any work begins. Domain, hosting and third-party costs are separate.'
 
