@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 const TAIL_N = 10
 const SPARK_COLORS = ['#00C49A', '#0085FF', '#00A2FF', '#FFC107']
 const HOT_SEL =
-  'a, button, .btn, .dock-btn, summary, .blog-card, .seo-chip, .nav-links a, .bento-tile, .work-card, .price-card, .service-chip, .magnetic'
+  'a, button, .btn, .dock-btn, summary, .blog-card, .seo-chip, .nav-links a, .bento-tile, .price-card, .service-chip, .magnetic'
 
 function closestHot(t) {
   return t?.closest?.(HOT_SEL)

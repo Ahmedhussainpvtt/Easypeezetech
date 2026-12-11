@@ -1,5 +1,5 @@
 export default {
-  "count": 390,
+  "count": 389,
   "topicCount": 56,
   "topics": [
     {
@@ -912,16 +912,12 @@ export default {
           "Goals, links, must-haves, timeline and budget range. EasyPeeze Technologies delivers fixed milestones, weekly demos, and 100% source code and IP handover to your team."
         ],
         [
-          "Do you offer a free strategy call?",
-          "Yes. We discuss fit before you pay. EasyPeeze Technologies delivers fixed milestones, weekly demos, and 100% source code and IP handover to your team."
+          "Do you offer a free website review call?",
+          "Yes. Book a short call and we'll review your current website live, covering speed, mobile, Google and AI search visibility, and what's stopping visitors from contacting you. Visit our free website review page to book."
         ],
         [
           "Do you take emergency same-day builds?",
           "Rarely. Quality needs a real plan. We will say if a rush is unrealistic. EasyPeeze Technologies delivers fixed milestones, weekly demos, and 100% source code and IP handover to your team."
-        ],
-        [
-          "Can I WhatsApp you?",
-          "Start with the form or email so briefs are tracked. Chat can follow after kickoff. EasyPeeze Technologies ships production Android and iOS builds with clean architecture, Play Store/App Store readiness, and full source-code IP ownership."
         ],
         [
           "Where are you based?",

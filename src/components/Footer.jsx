@@ -26,6 +26,7 @@ const GROUPS = [
     links: [
       { label: 'About', to: '/about/' },
       { label: 'Pricing', to: '/pricing/' },
+      { label: 'Free website review', to: '/free-website-review/' },
       { label: 'Contact us', to: '/contact/' },
       { label: 'Book a call', href: BOOKING_URL },
     ],

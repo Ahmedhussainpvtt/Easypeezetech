@@ -10,8 +10,8 @@ export const SOCIALS = [
 ]
 
 export const SERVICES = [
-  { slug: 'web-development', title: 'Website development', desc: 'Business sites that get enquiries', img: 'web-hero.jpg' },
-  { slug: 'mobile-app-development', title: 'Mobile app development', desc: 'Apps for phones and tablets', img: 'mobile-hero.jpg' },
+  { slug: 'web-development', title: 'Website development', desc: 'Business sites that get enquiries', img: 'web-hero.jpg', startsFrom: '₹7,999' },
+  { slug: 'mobile-app-development', title: 'Mobile app development', desc: 'Apps for phones and tablets', img: 'mobile-hero.jpg', startsFrom: '₹49,999' },
   { slug: 'custom-software', title: 'Custom software', desc: 'Tools built for your team', img: 'custom-hero.jpg' },
   { slug: 'seo-aeo-geo', title: 'SEO and online visibility', desc: 'Get found on Google and AI search', img: 'seo-hero.jpg' },
   { slug: 'ai-automation', title: 'Workflow automation', desc: 'Cut repetitive daily work', img: 'ai-hero.jpg' },
@@ -46,62 +46,62 @@ export const TRUST = [
   { title: 'Build + SEO together', text: 'Launch day is not day zero of discoverability.' },
 ]
 
-export const WORK = [
+export const PRICING_NOTE =
+  'Starting prices cover the basic version of each service. Your final quote depends on pages, features and integrations, and we confirm it in writing before any work begins. Domain, hosting and third-party costs are separate.'
+
+export const PRICING_CARDS = [
   {
-    cat: 'web',
-    meta: '01',
-    label: 'Website development',
-    tag: 'Service business',
-    title: 'A service brand that was invisible online starts getting enquiries',
-    challenge: 'Nice-looking site, unclear offers, hard-to-find contact form, almost no search visibility.',
-    approach: 'Rebuild the website with clear offers, faster pages, and content that answers what buyers actually search for.',
-    results: [
-      { k: '3.1x', v: 'qualified form leads in 90 days' },
-      { k: '42', v: 'pages live for search' },
-      { k: '18 days', v: 'to first launch' },
-    ],
+    title: 'Website Development',
+    lines: ['Starts from ₹7,999', 'SEO, AEO and GEO ready. Live in 7 days'],
   },
   {
-    cat: 'mobile',
-    meta: '02',
-    label: 'Mobile app development',
-    tag: 'Startup product',
-    title: 'A first mobile app in about 10 weeks, not six months of waiting',
-    challenge: 'Founder needed one clear user journey live on phone stores before the next investor update.',
-    approach: 'Keep the first version small, show progress every week, and launch to the app stores with support included.',
-    results: [
-      { k: '10 wks', v: 'typical first-app timeline' },
-      { k: '1', v: 'main user journey, done well' },
-      { k: 'Clear plan', v: 'for what comes after launch' },
-    ],
+    title: 'Mobile App Development',
+    lines: ['Starts from ₹49,999', 'Android and iOS apps'],
   },
   {
-    cat: 'ops',
-    meta: '03',
-    label: 'Custom software',
-    tag: 'Internal tools',
-    title: 'From WhatsApp and spreadsheets to a system staff actually use',
-    challenge: 'Day-to-day work lived in sheets and chat. Follow-ups got lost.',
-    approach: 'Build a simple internal tool with reminders, handoffs and the workflows the team already follows.',
-    results: [
-      { k: '12h+', v: 'saved per week for ops' },
-      { k: 'Less chase', v: 'for status in WhatsApp' },
-      { k: 'You own it', v: 'files and docs handed over' },
-    ],
+    title: 'Custom Software',
+    lines: ['Starts from ₹49,999'],
+  },
+  {
+    title: 'SEO and AI Search',
+    lines: ['Starts from ₹9,999/month'],
+  },
+  {
+    title: 'Business Automation',
+    lines: ['Starts from ₹7,999'],
   },
 ]
 
-export const PRICES = [
-  { title: 'Website development', text: 'Business websites built to get enquiries and show up on Google.' },
-  { title: 'Web apps and mobile apps', text: 'Web app development, mobile app development and internal business tools with clear milestones.', featured: true },
-  { title: 'SEO and visibility', text: 'Monthly work so people can find you on Google and AI search tools.' },
+export const PRICING_FAQS = [
+  [
+    'Why "starts from"?',
+    'Starting prices cover the basic version of each service. Your final quote depends on pages, features and integrations, and we confirm it in writing before any work begins.',
+  ],
+  ['Is domain and hosting included?', 'No. Domain and hosting are always separate.'],
+  ['Do you make changes after launch?', 'Yes. Changes after launch are quoted separately.'],
 ]
 
 export const HOME_FAQS = [
-  { q: 'What does EasyPeeze Technologies do?', a: 'We build custom software, websites, mobile apps and desktop apps, and grow them with SEO, AEO, GEO and workflow automation.' },
-  { q: 'How much does a project cost?', a: 'Book a call for pricing. Ask for a scoped quote.' },
-  { q: 'Do you offer SEO and visibility?', a: 'Yes. Technical SEO for Google plus AEO and GEO so your brand shows up in answer-style results.' },
-  { q: 'Who owns the code?', a: 'You do. Source and assets are handed over after payment for that scope.' },
+  {
+    q: 'How long does a project take?',
+    a: 'A basic website can go live in 7 days. Larger sites, apps and custom software take longer. We confirm the timeline in the written quote before any work begins.',
+  },
+  {
+    q: 'What is included?',
+    a: 'Starting prices cover the basic version of each service. Your final quote depends on pages, features and integrations, and we confirm it in writing before any work begins.',
+  },
+  {
+    q: 'Is domain and hosting included?',
+    a: 'No. Domain and hosting are always separate, and they are not included in the starting price.',
+  },
+  {
+    q: 'How do payments work?',
+    a: 'Fees are usually in Indian rupees. GST appears on the invoice where the law requires it. Many projects need an advance before build starts, and the rest follows the milestones in the written quote. Payment terms are confirmed in that quote before any work begins.',
+  },
+  {
+    q: 'Do you make changes after launch?',
+    a: 'Yes. Changes after launch are quoted separately.',
+  },
 ]
 
 export const TERM_LINES = [

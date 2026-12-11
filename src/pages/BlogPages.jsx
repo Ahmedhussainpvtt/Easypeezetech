@@ -4,7 +4,7 @@ import Reveal from '../components/Reveal'
 import PageHero from '../components/PageHero'
 import MagneticButton from '../components/MagneticButton'
 import { BLOG_POSTS, BLOG_AUTHOR, getPost, relatedPosts } from '../data/blogPosts'
-import { BRAND, BOOKING_URL, asset } from '../data/site'
+import { BRAND, asset } from '../data/site'
 import { scaleIn, stagger, fadeUp } from '../motion'
 
 function formatDate(iso) {
@@ -160,10 +160,10 @@ export function BlogPost() {
                 Share your brief. {BRAND} replies with fit, timeline and a clear commercial path.
               </p>
               <div className="hero-cta">
-                <MagneticButton href={BOOKING_URL} className="btn btn-primary" external>
-                  Book a free call
+                <MagneticButton to="/free-website-review/" className="btn btn-primary">
+                  Book a free website review
                 </MagneticButton>
-                <MagneticButton to="/contact" className="btn btn-ghost">
+                <MagneticButton to="/contact/" className="btn btn-ghost">
                   Contact us
                 </MagneticButton>
               </div>

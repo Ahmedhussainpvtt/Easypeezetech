@@ -104,15 +104,6 @@ export const charReveal = {
   },
 }
 
-export const cardHover = {
-  rest: { y: 0, scale: 1, rotateX: 0, rotateY: 0 },
-  hover: {
-    y: -14,
-    scale: 1.035,
-    transition: springSnappy,
-  },
-}
-
 export const glowPulse = {
   animate: {
     boxShadow: [

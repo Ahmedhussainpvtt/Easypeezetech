@@ -1,8 +1,7 @@
-import { useMemo, useState, useRef } from 'react'
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
   motion,
-  AnimatePresence,
   useScroll,
   useTransform,
   useMotionValue,
@@ -12,6 +11,7 @@ import {
 import Reveal from '../components/Reveal'
 import MagneticButton from '../components/MagneticButton'
 import CalendarIcon from '../components/CalendarIcon'
+import ContactForm from '../components/ContactForm'
 import Terminal from '../components/Terminal'
 import HeroTitle from '../components/HeroTitle'
 import FloatingBits from '../components/FloatingBits'
@@ -23,11 +23,11 @@ import TextScramble from '../components/TextScramble'
 import {
   TRUST,
   MARQUEE,
-  WORK,
-  PRICES,
+  PRICING_CARDS,
   SERVICES,
   HOME_FAQS,
   BOOKING_URL,
+  asset,
 } from '../data/site'
 import {
   fadeUp,
@@ -35,28 +35,50 @@ import {
   fadeRight,
   scaleIn,
   stagger,
-  cardHover,
 } from '../motion'
 
+// Testimonials stay off so visitors and search engines never see this section.
+// To turn it on, add real approved client quotes to TESTIMONIALS as { quote, name },
+// then set SHOW_TESTIMONIALS to true. Do not add sample quotes or invented names.
+const SHOW_TESTIMONIALS = false
+const TESTIMONIALS = []
+
+function Testimonials() {
+  if (!SHOW_TESTIMONIALS || TESTIMONIALS.length === 0) return null
+  return (
+    <section className="section" id="testimonials">
+      <div className="container">
+        <Reveal className="section-kicker">Clients</Reveal>
+        <Reveal className="section-title" as="h2">
+          What clients say
+        </Reveal>
+        <div className="price-grid">
+          {TESTIMONIALS.map((item) => (
+            <article className="price-card" key={item.name}>
+              <p>{item.quote}</p>
+              <h3>{item.name}</h3>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 const chips = [
-  ['custom software development company India', '/services/custom-software'],
-  ['website development company India', '/services/web-development'],
-  ['mobile app development company India', '/services/mobile-app-development'],
-  ['SEO company India', '/services/seo-aeo-geo'],
-  ['GEO generative engine optimization', '/services/seo-aeo-geo'],
-  ['business workflow automation', '/services/ai-automation'],
-  ['desktop app development', '/services/desktop-apps'],
-  ['hire developers India', '/contact'],
+  ['custom software development company India', '/services/custom-software/'],
+  ['website development company India', '/services/web-development/'],
+  ['mobile app development company India', '/services/mobile-app-development/'],
+  ['SEO company India', '/services/seo-aeo-geo/'],
+  ['GEO generative engine optimization', '/services/seo-aeo-geo/'],
+  ['business workflow automation', '/services/ai-automation/'],
+  ['desktop app development', '/services/desktop-apps/'],
+  ['hire developers India', '/contact/'],
 ]
 
 export default function Home() {
-  const [filter, setFilter] = useState('all')
   const reduce = useReducedMotion()
   const heroRef = useRef(null)
-  const cards = useMemo(
-    () => (filter === 'all' ? WORK : WORK.filter((w) => w.cat === filter)),
-    [filter],
-  )
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
@@ -111,11 +133,10 @@ export default function Home() {
                 powerful digital solutions built around your business.
               </p>
               <div className="hero-cta hero-in" style={{ '--d': '220ms' }}>
-                <MagneticButton href={BOOKING_URL} external className="btn btn-primary btn-call">
-                  <CalendarIcon />
-                  Get a free strategy call
+                <MagneticButton to="/free-website-review/" className="btn btn-primary btn-call">
+                  Book a free website review
                 </MagneticButton>
-                <MagneticButton to="/pricing" className="btn btn-ghost">
+                <MagneticButton to="/pricing/" className="btn btn-ghost">
                   See pricing
                 </MagneticButton>
               </div>
@@ -138,7 +159,152 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="proof-strip" aria-label="Proof points">
+        <div className="container">
+          <ul>
+            <li>Live in 7 days</li>
+            <li>SEO, AEO and GEO ready</li>
+            <li>Fixed starting prices</li>
+            <li>Based in Hyderabad</li>
+          </ul>
+        </div>
+      </section>
+
       <ScrollMarquee items={MARQUEE} />
+
+      <section className="section" id="who-we-help">
+        <div className="container">
+          <Reveal className="section-title" as="h2">
+            Who we help
+          </Reveal>
+          <div className="help-grid">
+            {[
+              'Small shops and restaurants',
+              'Clinics and salons',
+              'Startups',
+              'Growing businesses',
+            ].map((name) => (
+              <Link key={name} className="help-card" to="/contact/">
+                <h3>{name}</h3>
+                <span>Contact us</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="how-it-works" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <Reveal className="section-title" as="h2">
+            How it works
+          </Reveal>
+          <div className="process-steps home-steps">
+            {['Tell us what you need', 'Get a fixed quote', 'We build it', 'You go live'].map((step) => (
+              <article key={step}>
+                <h3>{step}</h3>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="our-apps" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div className="apps-brand">
+            <img src={asset('apps/easy-peeze-apps-logo.png')} width="480" height="320" alt="Easy Peeze Apps" />
+            <div>
+              <Reveal className="apps-brand-name">Easy Peeze Apps</Reveal>
+              <Reveal className="section-title" as="h2">
+                Our apps
+              </Reveal>
+            </div>
+          </div>
+          <div className="apps-grid">
+            <article className="shot-card">
+              <a href="https://easypeeze.com" target="_blank" rel="noopener noreferrer">
+                <img
+                  src={asset('apps/pdf-buddy.webp')}
+                  alt="Pdf Buddy offline PDF editor on a Windows laptop"
+                  width="960"
+                  height="720"
+                />
+                <h3>Pdf Buddy</h3>
+                <p>Edit PDFs on your own Windows PC. Nothing is uploaded.</p>
+              </a>
+            </article>
+            <article className="shot-card">
+              <a href="https://easypeeze.com" target="_blank" rel="noopener noreferrer">
+                <img
+                  src={asset('apps/kharch-log.webp')}
+                  alt="Kharch Log home screen on Android"
+                  width="600"
+                  height="500"
+                />
+                <h3>Kharch Log</h3>
+                <p>An Android expense tracker that saves to your own Google Sheet.</p>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="our-work" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <Reveal className="section-title" as="h2">
+            Our work
+          </Reveal>
+          <div className="work-grid">
+            {[
+              {
+                title: 'easypeeze.com',
+                href: 'https://easypeeze.com',
+                img: 'work/easypeeze.jpg',
+                alt: 'easypeeze.com homepage',
+              },
+              {
+                title: 'easypeezetech.com',
+                href: 'https://easypeezetech.com/',
+                img: 'work/easypeezetech.jpg',
+                alt: 'easypeezetech.com homepage',
+              },
+            ].map((item) => (
+              <article className="shot-card" key={item.title}>
+                <a href={item.href} target="_blank" rel="noopener noreferrer">
+                  <img src={asset(item.img)} alt={item.alt} />
+                  <h3>{item.title}</h3>
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="free-website-review" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <Reveal className="section-kicker">Free website review</Reveal>
+          <Reveal className="section-title" as="h2">
+            Get a free website review call.
+          </Reveal>
+          <Reveal as="p" className="section-sub">
+            Book a short call and we'll review your current website live, covering speed, mobile,
+            Google and AI search visibility, and what's stopping visitors from contacting you.
+          </Reveal>
+          <MagneticButton href={BOOKING_URL} external className="btn btn-primary">
+            <CalendarIcon />
+            Book my free review
+          </MagneticButton>
+        </div>
+      </section>
+
+      <section className="section" id="home-contact" style={{ paddingTop: 0 }}>
+        <div className="container home-contact">
+          <Reveal className="section-kicker">Contact</Reveal>
+          <Reveal className="section-title" as="h2">
+            Tell us what you need
+          </Reveal>
+          <ContactForm variant="short" source="easypeezetech.com/home" />
+        </div>
+      </section>
 
       <section className="section" id="trust" style={{ paddingTop: '2.5rem', paddingBottom: '1rem' }}>
         <div className="container">
@@ -209,119 +375,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" id="work">
-        <div className="container work-head">
-          <div>
-            <Reveal className="section-kicker">Selected work</Reveal>
-            <Reveal className="section-title" as="h2">
-              Engagements shaped like revenue problems
-            </Reveal>
-          </div>
-          <Reveal className="section-sub work-head-copy" as="p">
-            No invented Fortune-500 logos. These are the engagement patterns founders actually hire
-            us for: challenge, approach, result.
-          </Reveal>
-        </div>
-        <div className="work-filters" role="tablist" aria-label="Filter work">
-          {[
-            ['all', 'All'],
-            ['web', 'Web + SEO'],
-            ['mobile', 'Mobile'],
-            ['ops', 'Ops'],
-          ].map(([id, label]) => (
-            <motion.button
-              key={id}
-              type="button"
-              className={`work-filter${filter === id ? ' is-active' : ''}`}
-              role="tab"
-              aria-selected={filter === id}
-              onClick={() => setFilter(id)}
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.94 }}
-              layout
-            >
-              {filter === id && (
-                <motion.span
-                  className="work-filter-glow"
-                  layoutId="workFilterGlow"
-                  transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-                />
-              )}
-              <span style={{ position: 'relative', zIndex: 1 }}>{label}</span>
-            </motion.button>
-          ))}
-        </div>
-        <motion.div className="work-rail" layout>
-          <AnimatePresence mode="popLayout">
-            {cards.map((w) => (
-              <TiltCard
-                key={w.title}
-                as={motion.article}
-                className="work-card shine-sweep"
-                max={9}
-                layout
-                initial={{ opacity: 0, y: 40, scale: 0.92, filter: 'blur(8px)' }}
-                animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, scale: 0.88, y: -24, filter: 'blur(6px)', rotate: -2 }}
-                transition={{ type: 'spring', stiffness: 220, damping: 22 }}
-                whileHover="hover"
-                variants={cardHover}
-              >
-                <div className="work-meta">
-                  <span>{w.meta}</span>
-                  <span>{w.label}</span>
-                  <div className="work-tag">{w.tag}</div>
-                </div>
-                <h3>{w.title}</h3>
-                <p className="work-challenge">
-                  <strong>Challenge:</strong> {w.challenge}
-                </p>
-                <p className="work-approach">
-                  <strong>Approach:</strong> {w.approach}
-                </p>
-                <div className="work-results">
-                  {w.results.map((r, ri) => (
-                    <motion.div
-                      key={r.k}
-                      initial={{ opacity: 0, y: 12 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: ri * 0.08 }}
-                    >
-                      <strong>{r.k}</strong>
-                      <span>{r.v}</span>
-                    </motion.div>
-                  ))}
-                </div>
-                <Link className="work-link" to="/contact">
-                  Start a similar brief
-                </Link>
-              </TiltCard>
-            ))}
-          </AnimatePresence>
-          <TiltCard
-            as={motion.article}
-            className="work-card work-card-cta shine-sweep"
-            max={7}
-            layout
-            whileHover={{ scale: 1.03, y: -6 }}
-          >
-            <div className="work-meta">
-              <span>04</span>
-              <span>Your brief next</span>
-            </div>
-            <h3>Bring the constraint. We bring the plan.</h3>
-            <p>
-              Share goals, links and budget range. We reply with fit, timeline and a fixed or phased
-              path.
-            </p>
-            <MagneticButton to="/contact" className="btn btn-primary">
-              Talk to us
-            </MagneticButton>
-          </TiltCard>
-        </motion.div>
-      </section>
-
       <section className="section" id="promises">
         <div className="container">
           <Reveal className="section-kicker">What you can count on</Reveal>
@@ -356,46 +409,24 @@ export default function Home() {
 
       <section className="section" id="pricing-teaser">
         <div className="container">
-          <Reveal className="section-kicker">Transparent starting points</Reveal>
+          <Reveal className="section-kicker">Pricing</Reveal>
           <Reveal className="section-title" as="h2">
-            Pricing ranges buyers can plan around
+            Simple, honest pricing
           </Reveal>
-          <Reveal className="section-sub" as="p">
-            Agencies that hide every number lose serious buyers to shops that show a floor. Here is
-            ours. Exact quotes still depend on scope.
-          </Reveal>
-          <motion.div
-            className="price-grid"
-            variants={stagger(0.12)}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-          >
-            {PRICES.map((p) => (
-              <TiltCard
-                key={p.title}
-                as={motion.article}
-                className={`price-card shine-sweep${p.featured ? ' is-featured' : ''}`}
-                max={8}
-                variants={scaleIn}
-                whileHover={reduce ? undefined : { y: -14, scale: 1.04 }}
-              >
-                <h3>{p.title}</h3>
-                <MagneticButton href={BOOKING_URL} external className="btn btn-primary price-call">
-                  <CalendarIcon size={16} />
-                  Book a call for pricing
-                </MagneticButton>
-                <p>{p.text}</p>
-              </TiltCard>
+          <div className="price-grid">
+            {PRICING_CARDS.map((card) => (
+              <article key={card.title} className="price-card">
+                <h3>{card.title}</h3>
+                {card.lines.map((line, i) => (
+                  <p key={line} className={i === 0 ? 'from' : undefined}>
+                    {line}
+                  </p>
+                ))}
+              </article>
             ))}
-          </motion.div>
+          </div>
           <p style={{ marginTop: '1.5rem' }}>
-            <MagneticButton to="/pricing" className="btn btn-primary">
-              See full pricing
-            </MagneticButton>{' '}
-            <MagneticButton to="/contact" className="btn btn-ghost">
-              Request a fixed quote
-            </MagneticButton>
+            <Link to="/pricing/">See full pricing</Link>
           </p>
         </div>
       </section>
@@ -427,6 +458,11 @@ export default function Home() {
                   <p>{s.desc}</p>
                   <span className="bento-go">Explore</span>
                 </Link>
+                {s.startsFrom ? (
+                  <Link className="bento-starts" to="/pricing/">
+                    Starts from {s.startsFrom}
+                  </Link>
+                ) : null}
               </TiltCard>
             ))}
           </motion.div>
@@ -485,10 +521,12 @@ export default function Home() {
             ))}
           </div>
           <p className="section-note" style={{ marginTop: '1.25rem' }}>
-            More answers: <Link to="/faq">FAQ hub</Link>.
+            More answers: <Link to="/faq/">FAQ hub</Link>.
           </p>
         </div>
       </section>
+
+      <Testimonials />
 
       <section className="section">
         <div className="container">
@@ -505,7 +543,7 @@ export default function Home() {
               <p>Send a short brief. We reply with fit, timeline and a clear commercial path.</p>
             </div>
             <div className="cta-actions">
-              <MagneticButton to="/contact" className="btn btn-primary">
+              <MagneticButton to="/contact/" className="btn btn-primary">
                 Contact EasyPeeze Technologies
               </MagneticButton>
             </div>

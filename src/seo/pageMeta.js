@@ -1,4 +1,15 @@
-import { BRAND, SITE, SERVICES, SOCIALS, TAGLINE } from '../data/site.js'
+import {
+  BRAND,
+  SITE,
+  SERVICES,
+  SOCIALS,
+  TAGLINE,
+  PRICING_CARDS,
+  PRICING_FAQS,
+  PRICING_NOTE,
+  HOME_FAQS,
+  BOOKING_URL,
+} from '../data/site.js'
 import faqData from '../data/faqTopics.js'
 import glossaryTerms from '../data/glossaryTerms.js'
 import { getService, SERVICE_SLUGS } from '../data/services.js'
@@ -105,14 +116,13 @@ export function metaForPath(pathname) {
     const desc = `${BRAND} builds custom software, mobile apps, websites, SEO, AEO and GEO for startups and growing businesses in India and worldwide.`
     const keywords =
       'custom software development company India, website development company India, mobile app development company India, SEO company India, AEO, GEO, hire developers India, workflow automation'
-    const preview = faqData.preview || []
     return {
       path: '/',
       title,
       desc,
       keywords,
       canonical: abs('/'),
-      jsonld: [orgGraph(abs('/'), title, desc), faqJsonLd(preview.slice(0, 8))],
+      jsonld: [orgGraph(abs('/'), title, desc), faqJsonLd(HOME_FAQS.map(({ q, a }) => [q, a]))],
       crawlHtml: crawlHome(),
     }
   }
@@ -125,10 +135,16 @@ export function metaForPath(pathname) {
       crawl: `<h1>About ${BRAND}</h1><p>A small agency that fights for your outcome. We build websites, mobile apps, custom software, desktop tools, and SEO / AEO / GEO.</p>`,
     },
     '/pricing': {
-      title: `Pricing | ${BRAND}`,
-      desc: `Transparent starting prices for website development, web apps, mobile apps, custom software, SEO and automation from ${BRAND}.`,
+      title: `Simple, honest pricing | ${BRAND}`,
+      desc: `Every project is different. Starting prices for websites, apps, custom software, SEO and AI search, and business automation from ${BRAND}.`,
       keywords: 'software development cost India, website development cost India, mobile app cost India, SEO retainer India',
-      crawl: `<h1>Pricing</h1><p>Transparent starting points for websites, apps, custom software, SEO and automation.</p>`,
+      crawl: crawlPricing(),
+    },
+    '/free-website-review': {
+      title: `Free website review call | ${BRAND}`,
+      desc: `Book a short call and we'll review your current website live, covering speed, mobile, Google and AI search visibility, and what's stopping visitors from contacting you.`,
+      keywords: 'free website review, website speed check, mobile website review, Google and AI search visibility',
+      crawl: crawlFreeReview(),
     },
     '/contact': {
       title: `Contact | ${BRAND}`,
@@ -182,7 +198,9 @@ export function metaForPath(pathname) {
     const extra =
       path === '/faq'
         ? [faqJsonLd((faqData.preview || []).slice(0, 20))]
-        : []
+        : path === '/pricing'
+          ? [faqJsonLd(PRICING_FAQS)]
+          : []
     return {
       path,
       title: s.title,
@@ -288,6 +306,7 @@ export function allSeoRoutes() {
     '/',
     '/about',
     '/pricing',
+    '/free-website-review',
     '/contact',
     '/blog',
     ...BLOG_POSTS.map((p) => `/blog/${p.slug}`),
@@ -341,10 +360,24 @@ function crawlHome() {
   return `<h1>${esc(BRAND)}</h1>
 <p>Custom software, mobile apps, websites, desktop apps, SEO, AEO, GEO, and workflow automation for startups and growing businesses in India and worldwide.</p>
 <ul>${SERVICES.map((s) => `<li><a href="/services/${s.slug}/">${esc(s.title)}</a> - ${esc(s.desc)}</li>`).join('')}</ul>
-<section><h2>FAQs</h2>${(faqData.preview || [])
-    .slice(0, 12)
-    .map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`)
-    .join('')}</section>`
+<section><h2>FAQs</h2>${HOME_FAQS.map(
+    (f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`,
+  ).join('')}</section>`
+}
+
+function crawlFreeReview() {
+  return `<h1>Get a free website review call.</h1>
+<p>Book a short call and we'll review your current website live, covering speed, mobile, Google and AI search visibility, and what's stopping visitors from contacting you.</p>
+<h2>What we check</h2>
+<ul>
+<li>Speed</li>
+<li>Mobile experience</li>
+<li>Google search visibility</li>
+<li>AI search visibility</li>
+<li>What's stopping visitors from contacting you</li>
+</ul>
+<p><a href="${BOOKING_URL}">Book my free review</a></p>
+<p>The review happens on the call.</p>`
 }
 
 function crawlFaqHub() {
@@ -369,8 +402,20 @@ function crawlTerm(term) {
   return `<h1>${esc(term.title)}</h1><p>${esc(term.short)}</p><h2>Definition</h2><p>${esc(term.long)}</p>`
 }
 
+function crawlPricing() {
+  const cards = PRICING_CARDS.map(
+    (card) =>
+      `<article><h2>${esc(card.title)}</h2>${card.lines.map((line) => `<p>${esc(line)}</p>`).join('')}<p><a href="/contact/">Get a Quote</a></p></article>`,
+  ).join('')
+  const faqs = PRICING_FAQS.map(
+    ([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`,
+  ).join('')
+  return `<h1>Simple, honest pricing</h1><p>Every project is different. Here's where each service starts, so you know if we're a fit before we talk.</p>${cards}<p>${esc(PRICING_NOTE)}</p><h2>Questions about starting prices</h2>${faqs}`
+}
+
 function crawlService(s) {
-  return `<h1>${esc(s.h1)}</h1><p>${esc(s.desc)}</p>
+  const price = s.startsFrom ? `<p><a href="/pricing/">Starts from ${esc(s.startsFrom)}</a></p>` : ''
+  return `<h1>${esc(s.h1)}</h1>${price}<p>${esc(s.desc)}</p>
 <ul>${(s.bullets || []).map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
 ${(s.features || []).map((f) => `<h2>${esc(f.title)}</h2><p>${esc(f.text)}</p>`).join('')}
 <section><h2>${esc(s.section?.faq_h2 || 'FAQ')}</h2>${(s.faqs || [])

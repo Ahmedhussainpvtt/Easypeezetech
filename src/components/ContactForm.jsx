@@ -37,7 +37,7 @@ function loadRecaptcha() {
   return window.__epRecaptchaLoading
 }
 
-export default function ContactForm() {
+export default function ContactForm({ variant = 'full', source = SOURCE }) {
   const formRef = useRef(null)
   const captchaRef = useRef(null)
   const widgetId = useRef(null)
@@ -96,9 +96,16 @@ export default function ContactForm() {
     const name = String(fd.get('name') || '').trim()
     const email = String(fd.get('email') || '').trim()
     const message = String(fd.get('message') || '').trim()
+    const website = String(fd.get('website') || '').trim()
     if (!name) return setStatus({ error: true, text: 'Please enter your name.' })
     if (!email.includes('@')) return setStatus({ error: true, text: 'Please enter a valid email.' })
-    if (!message) return setStatus({ error: true, text: 'Please add some project details.' })
+    if (variant === 'review') {
+      if (!website.includes('.') || /\s/.test(website)) {
+        return setStatus({ error: true, text: 'Please enter your website link.' })
+      }
+    } else if (!message) {
+      return setStatus({ error: true, text: 'Please add some project details.' })
+    }
 
     let token = ''
     if (RECAPTCHA_SITE_KEY) {
@@ -112,14 +119,16 @@ export default function ContactForm() {
     setSending(true)
     setStatus({ error: false, text: 'Sending...' })
     try {
+      const details =
+        variant === 'review' ? `Website link: ${website}` : message
       const api = await postJson(CONTACT_API, {
         name,
         email,
-        company: String(fd.get('company') || '').trim(),
-        service: fd.get('service'),
-        budget: fd.get('budget'),
-        project_details: message,
-        source: SOURCE,
+        company: variant === 'full' ? String(fd.get('company') || '').trim() : '',
+        service: variant === 'full' ? fd.get('service') : 'Not sure yet',
+        budget: variant === 'full' ? fd.get('budget') : 'Not sure yet',
+        project_details: details,
+        source,
         'g-recaptcha-response': token,
       })
       if (!(api.httpOk && api.json?.ok === true && api.json?.emailQueued === true)) {
@@ -153,43 +162,59 @@ export default function ContactForm() {
         Email
         <input type="email" name="email" required maxLength={120} autoComplete="email" placeholder="you@company.com" />
       </label>
-      <label>
-        Company / project name
-        <input name="company" maxLength={120} placeholder="Optional" />
-      </label>
-      <label>
-        Service
-        <select name="service">
-          <option>Web development</option>
-          <option>Mobile app</option>
-          <option>Custom software</option>
-          <option>SEO / AEO / GEO</option>
-          <option>Workflow / business automation</option>
-          <option>Desktop app</option>
-          <option>Not sure yet</option>
-        </select>
-      </label>
-      <label>
-        Budget range
-        <select name="budget">
-          <option>Under ₹1 lakh</option>
-          <option>₹1-5 lakh</option>
-          <option>₹5-15 lakh</option>
-          <option>₹15 lakh+</option>
-          <option>Not sure yet</option>
-        </select>
-      </label>
-      <label>
-        Project details
-        <textarea name="message" required maxLength={4000} placeholder="Goals, timeline, links, must-haves" />
-      </label>
+      {variant === 'full' && (
+        <>
+          <label>
+            Company / project name
+            <input name="company" maxLength={120} placeholder="Optional" />
+          </label>
+          <label>
+            Service
+            <select name="service">
+              <option>Web development</option>
+              <option>Mobile app</option>
+              <option>Custom software</option>
+              <option>SEO / AEO / GEO</option>
+              <option>Workflow / business automation</option>
+              <option>Desktop app</option>
+              <option>Not sure yet</option>
+            </select>
+          </label>
+          <label>
+            Budget range
+            <select name="budget">
+              <option>Under ₹1 lakh</option>
+              <option>₹1-5 lakh</option>
+              <option>₹5-15 lakh</option>
+              <option>₹15 lakh+</option>
+              <option>Not sure yet</option>
+            </select>
+          </label>
+          <label>
+            Project details
+            <textarea name="message" required maxLength={4000} placeholder="Goals, timeline, links, must-haves" />
+          </label>
+        </>
+      )}
+      {variant === 'short' && (
+        <label>
+          What you need
+          <textarea name="message" required maxLength={4000} placeholder="Website, app, software, or something else" />
+        </label>
+      )}
+      {variant === 'review' && (
+        <label>
+          Website link
+          <input name="website" type="text" required maxLength={300} placeholder="https://example.com" inputMode="url" />
+        </label>
+      )}
       {RECAPTCHA_SITE_KEY && <div ref={captchaRef} className="form-captcha" />}
       {RECAPTCHA_SITE_KEY && !captchaOk && !sending && (
         <p className="form-hint">Tick &quot;I&apos;m not a robot&quot; to enable the button.</p>
       )}
       <p className="form-legal">
-        By sending this form you agree to our <Link to="/privacy">privacy policy</Link> and{' '}
-        <Link to="/terms">terms</Link>.
+        By sending this form you agree to our <Link to="/privacy/">privacy policy</Link> and{' '}
+        <Link to="/terms/">terms</Link>.
       </p>
       {status && (
         <p className={`form-status${status.error ? ' is-error' : ' is-ok'}`} role="status" aria-live="polite">
@@ -202,7 +227,7 @@ export default function ContactForm() {
         disabled={sending || !captchaOk}
         aria-busy={sending}
       >
-        {sending ? 'Sending...' : 'Get my quote'}
+        {sending ? 'Sending...' : variant === 'full' ? 'Get my quote' : 'Send'}
       </button>
     </form>
   )
