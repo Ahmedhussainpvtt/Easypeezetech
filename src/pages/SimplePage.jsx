@@ -42,10 +42,10 @@ export function About() {
             to the people who hire us, and actually loves seeing customers win.
           </Reveal>
           <div className="hero-cta" style={{ marginTop: '1.75rem' }}>
-            <MagneticButton to="/contact" className="btn btn-primary">
+            <MagneticButton to="/contact/" className="btn btn-primary">
               Work with us
             </MagneticButton>
-            <MagneticButton to="/pricing" className="btn btn-ghost">
+            <MagneticButton to="/pricing/" className="btn btn-ghost">
               See pricing
             </MagneticButton>
           </div>
@@ -85,7 +85,7 @@ export function About() {
             East, the UK, the US and beyond.
           </Reveal>
           <p>
-            <MagneticButton to="/contact" className="btn btn-primary">
+            <MagneticButton to="/contact/" className="btn btn-primary">
               Work with us
             </MagneticButton>
           </p>
@@ -134,7 +134,7 @@ export function Pricing() {
                     {line}
                   </p>
                 ))}
-                <MagneticButton to="/contact" className="btn btn-primary">
+                <MagneticButton to="/contact/" className="btn btn-primary">
                   Get a Quote
                 </MagneticButton>
               </motion.article>
@@ -193,9 +193,8 @@ export function FreeWebsiteReview() {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container contact-grid">
           <div>
-            <Reveal className="section-kicker">What we check</Reveal>
             <Reveal as="h2" className="section-title">
-              On the call
+              What we check
             </Reveal>
             <ul className="check-list">
               {REVIEW_CHECKS.map((item) => (
@@ -244,11 +243,11 @@ export function Contact() {
               <li>We agree fixed or phased pricing before build starts</li>
             </ul>
             <p>
-              <Link to="/pricing">See starting prices</Link> if you want ballpark numbers first.
+              <Link to="/pricing/">See starting prices</Link> if you want ballpark numbers first.
             </p>
             <p className="section-note">
               By submitting, you agree we may contact you about your enquiry. See our{' '}
-              <Link to="/privacy">privacy policy</Link> and <Link to="/terms">terms</Link>.
+              <Link to="/privacy/">privacy policy</Link> and <Link to="/terms/">terms</Link>.
             </p>
           </div>
         </div>

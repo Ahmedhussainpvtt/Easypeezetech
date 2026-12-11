@@ -66,14 +66,14 @@ function Testimonials() {
 }
 
 const chips = [
-  ['custom software development company India', '/services/custom-software'],
-  ['website development company India', '/services/web-development'],
-  ['mobile app development company India', '/services/mobile-app-development'],
-  ['SEO company India', '/services/seo-aeo-geo'],
-  ['GEO generative engine optimization', '/services/seo-aeo-geo'],
-  ['business workflow automation', '/services/ai-automation'],
-  ['desktop app development', '/services/desktop-apps'],
-  ['hire developers India', '/contact'],
+  ['custom software development company India', '/services/custom-software/'],
+  ['website development company India', '/services/web-development/'],
+  ['mobile app development company India', '/services/mobile-app-development/'],
+  ['SEO company India', '/services/seo-aeo-geo/'],
+  ['GEO generative engine optimization', '/services/seo-aeo-geo/'],
+  ['business workflow automation', '/services/ai-automation/'],
+  ['desktop app development', '/services/desktop-apps/'],
+  ['hire developers India', '/contact/'],
 ]
 
 export default function Home() {
@@ -521,7 +521,7 @@ export default function Home() {
             ))}
           </div>
           <p className="section-note" style={{ marginTop: '1.25rem' }}>
-            More answers: <Link to="/faq">FAQ hub</Link>.
+            More answers: <Link to="/faq/">FAQ hub</Link>.
           </p>
         </div>
       </section>
@@ -543,7 +543,7 @@ export default function Home() {
               <p>Send a short brief. We reply with fit, timeline and a clear commercial path.</p>
             </div>
             <div className="cta-actions">
-              <MagneticButton to="/contact" className="btn btn-primary">
+              <MagneticButton to="/contact/" className="btn btn-primary">
                 Contact EasyPeeze Technologies
               </MagneticButton>
             </div>

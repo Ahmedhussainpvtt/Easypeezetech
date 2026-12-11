@@ -205,7 +205,7 @@ export default function ContactForm({ variant = 'full', source = SOURCE }) {
       {variant === 'review' && (
         <label>
           Website link
-          <input name="website" type="url" required maxLength={300} placeholder="https://example.com" inputMode="url" />
+          <input name="website" type="text" required maxLength={300} placeholder="https://example.com" inputMode="url" />
         </label>
       )}
       {RECAPTCHA_SITE_KEY && <div ref={captchaRef} className="form-captcha" />}
@@ -213,8 +213,8 @@ export default function ContactForm({ variant = 'full', source = SOURCE }) {
         <p className="form-hint">Tick &quot;I&apos;m not a robot&quot; to enable the button.</p>
       )}
       <p className="form-legal">
-        By sending this form you agree to our <Link to="/privacy">privacy policy</Link> and{' '}
-        <Link to="/terms">terms</Link>.
+        By sending this form you agree to our <Link to="/privacy/">privacy policy</Link> and{' '}
+        <Link to="/terms/">terms</Link>.
       </p>
       {status && (
         <p className={`form-status${status.error ? ' is-error' : ' is-ok'}`} role="status" aria-live="polite">
