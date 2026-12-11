@@ -912,8 +912,8 @@ export default {
           "Goals, links, must-haves, timeline and budget range. EasyPeeze Technologies delivers fixed milestones, weekly demos, and 100% source code and IP handover to your team."
         ],
         [
-          "Do you offer a free strategy call?",
-          "Yes. We discuss fit before you pay. EasyPeeze Technologies delivers fixed milestones, weekly demos, and 100% source code and IP handover to your team."
+          "Do you offer a free website review call?",
+          "Yes. Book a short call and we'll review your current website live, covering speed, mobile, Google and AI search visibility, and what's stopping visitors from contacting you. /free-website-review/"
         ],
         [
           "Do you take emergency same-day builds?",
