@@ -872,11 +872,9 @@ A: We aim to reply within 24 hours on business days for serious briefs. EasyPeez
 Q: What should I include in my message?
 A: Goals, links, must-haves, timeline and budget range. EasyPeeze Technologies delivers fixed milestones, weekly demos, and 100% source code and IP handover to your team.
 Q: Do you offer a free website review call?
-A: Yes. Book a short call and we'll review your current website live, covering speed, mobile, Google and AI search visibility, and what's stopping visitors from contacting you. https://easypeezetech.com/free-website-review/
+A: Yes. Book a short call and we'll review your current website live, covering speed, mobile, Google and AI search visibility, and what's stopping visitors from contacting you. Visit our free website review page to book.
 Q: Do you take emergency same-day builds?
 A: Rarely. Quality needs a real plan. We will say if a rush is unrealistic. EasyPeeze Technologies delivers fixed milestones, weekly demos, and 100% source code and IP handover to your team.
-Q: Can I WhatsApp you?
-A: Start with the form or email so briefs are tracked. Chat can follow after kickoff. EasyPeeze Technologies ships production Android and iOS builds with clean architecture, Play Store/App Store readiness, and full source-code IP ownership.
 Q: Where are you based?
 A: India-based delivery for India and international clients. EasyPeeze Technologies delivers fixed milestones, weekly demos, and 100% source code and IP handover to your team.
 Q: What languages can we work in?
