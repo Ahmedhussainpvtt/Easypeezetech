@@ -103,23 +103,23 @@ export const PRICING_NOTE =
 export const PRICING_CARDS = [
   {
     title: 'Website Development',
-    lines: ['Starts from ₹7,999.', 'SEO, AEO and GEO ready. Live in 7 days.'],
+    lines: ['Starts from ₹7,999', 'SEO, AEO and GEO ready. Live in 7 days'],
   },
   {
     title: 'Mobile App Development',
-    lines: ['Starts from ₹49,999.', 'Android and iOS apps.'],
+    lines: ['Starts from ₹49,999', 'Android and iOS apps'],
   },
   {
     title: 'Custom Software',
-    lines: ['Starts from ₹49,999.'],
+    lines: ['Starts from ₹49,999'],
   },
   {
     title: 'SEO and AI Search',
-    lines: ['Starts from ₹9,999/month.'],
+    lines: ['Starts from ₹9,999/month'],
   },
   {
     title: 'Business Automation',
-    lines: ['Starts from ₹7,999.'],
+    lines: ['Starts from ₹7,999'],
   },
 ]
 

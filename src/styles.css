@@ -3606,10 +3606,15 @@ body::after {
   background: var(--surface);
 }
 
-.help-grid,
-.work-grid {
+.help-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
 
@@ -3653,8 +3658,7 @@ body::after {
 
 .shot-card img {
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  height: auto;
   border-radius: 14px;
   background: var(--bg);
 }
@@ -3667,7 +3671,7 @@ body::after {
 }
 
 .apps-brand img {
-  width: 72px;
+  width: auto;
   height: 72px;
   object-fit: contain;
 }

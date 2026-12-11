@@ -220,7 +220,7 @@ export default function Home() {
       <section className="section" id="our-apps" style={{ paddingTop: 0 }}>
         <div className="container">
           <div className="apps-brand">
-            <img src={asset('apps/eazy-peeze-logo.webp')} width="72" height="72" alt="Easy Peeze Apps" />
+            <img src={asset('apps/easy-peeze-apps-logo.png')} width="480" height="320" alt="Easy Peeze Apps" />
             <div>
               <Reveal className="apps-brand-name">Easy Peeze Apps</Reveal>
               <Reveal className="section-title" as="h2">
@@ -235,7 +235,7 @@ export default function Home() {
                   src={asset('apps/pdf-buddy.webp')}
                   alt="Pdf Buddy offline PDF editor on a Windows laptop"
                   width="960"
-                  height="640"
+                  height="720"
                 />
                 <h3>Pdf Buddy</h3>
                 <p>Edit PDFs on your own Windows PC. Nothing is uploaded.</p>
@@ -247,7 +247,7 @@ export default function Home() {
                   src={asset('apps/kharch-log.webp')}
                   alt="Kharch Log home screen on Android"
                   width="600"
-                  height="1200"
+                  height="500"
                 />
                 <h3>Kharch Log</h3>
                 <p>An Android expense tracker that saves to your own Google Sheet.</p>
@@ -275,18 +275,6 @@ export default function Home() {
                 href: 'https://easypeezetech.com/',
                 img: 'work/easypeezetech.jpg',
                 alt: 'easypeezetech.com homepage',
-              },
-              {
-                title: 'Pdf Buddy',
-                href: 'https://easypeeze.com',
-                img: 'apps/pdf-buddy.webp',
-                alt: 'Pdf Buddy offline PDF editor on a Windows laptop',
-              },
-              {
-                title: 'Kharch Log',
-                href: 'https://easypeeze.com',
-                img: 'apps/kharch-log.webp',
-                alt: 'Kharch Log home screen on Android',
               },
             ].map((item) => (
               <article className="shot-card" key={item.title}>
