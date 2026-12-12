@@ -260,6 +260,7 @@ for (const name of ['CNAME', '.nojekyll']) {
   const { readdirSync, writeFileSync: writeStub } = await import('node:fs')
   const skip = new Set(['.git', '.github', 'node_modules'])
   const map = {
+    '/services/seo/': '/services/seo-aeo-geo/',
     '/assets/': '/',
     '/images/': '/',
     '/fonts/': '/',
