@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { Link } from 'react-router-dom'
 import {
   motion,
   useScroll,
@@ -104,6 +105,9 @@ export default function Home() {
             <li>Fixed starting prices</li>
             <li>Based in Hyderabad</li>
           </ul>
+          <p className="section-note">
+            Learn <Link to="/faq/seo-aeo-geo-explained/">how SEO, AEO and GEO differ</Link>.
+          </p>
         </div>
       </section>
     </div>

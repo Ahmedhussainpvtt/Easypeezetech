@@ -294,6 +294,11 @@ export default function ServicePage({ slug }) {
               </Reveal>
             ))}
           </div>
+          {slug === 'seo-aeo-geo' && (
+            <p className="section-note" style={{ marginTop: '1.5rem' }}>
+              Related: <Link to="/faq/seo-aeo-geo-explained/">how SEO, AEO and GEO differ</Link>
+            </p>
+          )}
         </div>
       </section>
     </>
