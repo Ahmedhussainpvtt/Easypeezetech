@@ -27,7 +27,9 @@ export default [
     "slug": "desktop-app-development",
     "title": "Desktop app development",
     "short": "Software that installs on a computer when a website is not enough.",
-    "long": "Desktop app development is for tools that need offline use, special devices, or office setups where browsers are limited. EasyPeeze Technologies builds installable desktop apps with update support."
+    "long": "Desktop software development is the process of designing and building applications that are installed and run on a desktop or laptop computer, such as a Windows, macOS or Linux machine, instead of inside a web browser. Desktop app development is for tools that need offline use, special devices, or office setups where browsers are limited. EasyPeeze Technologies builds installable desktop apps with update support.",
+    "seoTitle": "What is Desktop Software Development? | EasyPeeze Technologies",
+    "readMore": [["desktop app development services", "/services/desktop-apps"]]
   },
   {
     "slug": "seo",
@@ -39,7 +41,10 @@ export default [
     "slug": "aeo",
     "title": "AEO",
     "short": "Answer engine optimization: showing up in short answer results.",
-    "long": "AEO (answer engine optimization) is writing and structuring content so search systems can use it as a direct answer. EasyPeeze Technologies builds FAQ-style proof pages that help AEO."
+    "long": "AEO (answer engine optimization) is writing and structuring content so search systems can use it as a direct answer. EasyPeeze Technologies builds FAQ-style proof pages that help AEO.",
+    "seoTitle": "AEO Meaning: Answer Engine Optimization | EasyPeeze Technologies",
+    "seoDesc": "What AEO means in marketing: answer engine optimization helps your business appear in direct answers from Google, voice assistants and AI search tools.",
+    "readMore": [["how SEO, AEO and GEO differ", "/faq/seo-aeo-geo-explained"]]
   },
   {
     "slug": "geo-generative-engine-optimization",

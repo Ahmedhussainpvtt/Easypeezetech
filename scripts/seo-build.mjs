@@ -95,13 +95,58 @@ function inject(html, meta, appHtml = '') {
     .join('\n')
   out = out.replace('</head>', `  ${ld}\n  </head>`)
 
-  const crawl = `<section id="seo-static" data-seo-static="1">${meta.crawlHtml || ''}</section>`
+  // The prerendered app HTML in #root is the real, visible, crawlable content.
+  // Drop the hidden #seo-static copy when #root already carries its text and links
+  // (hidden duplicate text is an SEO risk). Keep it only where #root lacks that content,
+  // and then demote its <h1> so each page has exactly one H1.
+  let crawl = ''
+  if (meta.crawlHtml) {
+    if (!appHtml.trim()) {
+      crawl = `<section id="seo-static" data-seo-static="1">${meta.crawlHtml}</section>`
+    } else if (!crawlCoveredBy(appHtml, meta.crawlHtml)) {
+      const demoted = meta.crawlHtml.replace(/<h1(\s[^>]*)?>/gi, '<p class="seo-static-title">').replace(/<\/h1>/gi, '</p>')
+      crawl = `<section id="seo-static" data-seo-static="1">${demoted}</section>`
+    }
+  }
   if (out.includes('id="root"')) {
-    out = out.replace(/<div id="root"><\/div>/, () => `<div id="root">${appHtml}</div>\n    ${crawl}`)
+    out = out.replace(/<div id="root"><\/div>/, () => `<div id="root">${appHtml}</div>${crawl ? `\n    ${crawl}` : ''}`)
   } else {
     out = out.replace('</body>', `    ${crawl}\n  </body>`)
   }
   return out
+}
+
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
+function textTokens(html) {
+  const text = html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&[a-z]+;|&#\d+;/gi, ' ')
+    .toLowerCase()
+  return text.match(/[a-z0-9\u20b9]+/g) || []
+}
+function linkSet(html) {
+  return new Set([...html.matchAll(/href="([^"#]+)"/g)].map((m) => m[1].replace(/\/$/, '')))
+}
+// True when every word and link in the crawl block also appears in the prerendered app HTML.
+function crawlCoveredBy(appHtml, crawlHtml) {
+  const have = new Map()
+  const add = (t) => have.set(t, (have.get(t) || 0) + 1)
+  textTokens(appHtml).forEach(add)
+  // <time datetime="2026-12-03">3 December 2026</time> also covers the ISO form "2026-12-03".
+  for (const m of appHtml.matchAll(/datetime="(\d{4})-(\d\d)-(\d\d)"/gi)) {
+    const long = `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`
+    if (appHtml.toLowerCase().includes(long)) [m[1], m[2], m[3]].forEach(add)
+  }
+  for (const t of textTokens(crawlHtml)) {
+    const n = have.get(t) || 0
+    if (n === 0) return false
+    have.set(t, n - 1)
+  }
+  const links = linkSet(appHtml)
+  for (const l of linkSet(crawlHtml)) if (!links.has(l)) return false
+  return true
 }
 
 function esc(s) {
@@ -298,7 +343,7 @@ for (const name of ['CNAME', '.nojekyll']) {
     const dir = join(dist, urlDir.replace(/^\//, '').replace(/\/$/, ''))
     writeStub(
       join(dir, 'index.html'),
-      `<!DOCTYPE html>\n<html lang="en-IN"><head>\n<meta charset="utf-8" />\n<meta name="robots" content="noindex" />\n<link rel="canonical" href="${targetAbs}" />\n<meta http-equiv="refresh" content="0; url=${targetAbs}" />\n<title>Moved</title>\n</head><body><p><a href="${targetAbs}">Continue</a></p></body></html>\n`,
+      `<!DOCTYPE html>\n<html lang="en-IN"><head>\n<meta charset="utf-8" />\n<meta name="robots" content="noindex" />\n<link rel="canonical" href="${targetAbs}" />\n<meta http-equiv="refresh" content="0; url=${targetAbs}" />\n<title>Moved</title>\n</head><body><h1>Moved</h1><p><a href="${targetAbs}">Continue</a></p></body></html>\n`,
       'utf8',
     )
     console.log(`dir-index stub: ${urlDir} → ${targetPath}`)
