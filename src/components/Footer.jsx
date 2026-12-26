@@ -26,7 +26,6 @@ const GROUPS = [
     links: [
       { label: 'About', to: '/about/' },
       { label: 'Pricing', to: '/pricing/' },
-      { label: 'Free website review', to: '/free-website-review/' },
       { label: 'Contact us', to: '/contact/' },
       { label: 'Book a call', href: BOOKING_URL },
     ],
@@ -135,6 +134,18 @@ export default function Footer() {
                   />
                 </svg>
                 <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                    d="M3.5 6.5h17v11h-17zM3.5 7l8.5 6.5L20.5 7"
+                  />
+                </svg>
+                <a href="mailto:grievance@easypeezetech.com">Grievance: grievance@easypeezetech.com</a>
               </li>
             </ul>
             <div className="footer-social">

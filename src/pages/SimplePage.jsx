@@ -6,10 +6,62 @@ import PageHero from '../components/PageHero'
 import MagneticButton from '../components/MagneticButton'
 import ContactForm from '../components/ContactForm'
 import CalendarIcon from '../components/CalendarIcon'
-import { EMAIL, BOOKING_URL, PRICING_CARDS, PRICING_FAQS, PRICING_NOTE } from '../data/site'
+import { EMAIL, BOOKING_URL } from '../data/site'
 import { stagger, scaleIn, fadeUp } from '../motion'
 import privacyHtml from '../data/privacyHtml.js'
 import termsHtml from '../data/termsHtml.js'
+
+const PRICE_CARDS = [
+  {
+    title: 'Website development',
+    items: [
+      'Business website, about 5 to 12 pages',
+      'Works well on phones',
+      'Contact form and basic SEO setup',
+    ],
+  },
+  {
+    title: 'Web app development',
+    featured: true,
+    items: [
+      'First version of your product in the browser',
+      'Login, dashboard or simple workflows',
+      'Clear milestones and handover docs',
+    ],
+  },
+  {
+    title: 'Mobile app development',
+    items: [
+      'First app for Android and/or iPhone',
+      'Typical timeline around 8 to 12 weeks',
+      'Help publishing to the app stores',
+    ],
+  },
+  {
+    title: 'Custom software',
+    items: [
+      'Internal tools for your team',
+      'Connect to the apps you already use',
+      'You own the finished work',
+    ],
+  },
+  {
+    title: 'SEO and visibility',
+    items: [
+      'Help people find you on Google',
+      'Useful content for buyer questions',
+      'Checks for AI search mentions',
+    ],
+  },
+  {
+    title: 'Workflow automation',
+    items: [
+      'Lead and follow-up flows',
+      'Connect forms, chat and CRM',
+      'Approvals and reminders',
+    ],
+  },
+]
 
 function HtmlPage({ html }) {
   const navigate = useNavigate()
@@ -42,10 +94,10 @@ export function About() {
             to the people who hire us, and actually loves seeing customers win.
           </Reveal>
           <div className="hero-cta" style={{ marginTop: '1.75rem' }}>
-            <MagneticButton to="/contact/" className="btn btn-primary">
+            <MagneticButton to="/contact" className="btn btn-primary">
               Work with us
             </MagneticButton>
-            <MagneticButton to="/pricing/" className="btn btn-ghost">
+            <MagneticButton to="/pricing" className="btn btn-ghost">
               See pricing
             </MagneticButton>
           </div>
@@ -85,7 +137,7 @@ export function About() {
             East, the UK, the US and beyond.
           </Reveal>
           <p>
-            <MagneticButton to="/contact/" className="btn btn-primary">
+            <MagneticButton to="/contact" className="btn btn-primary">
               Work with us
             </MagneticButton>
           </p>
@@ -101,14 +153,19 @@ export function Pricing() {
       <PageHero>
         <div className="container">
           <Reveal className="section-kicker">Pricing</Reveal>
-          <Reveal as="h1">Simple, honest pricing</Reveal>
+          <Reveal as="h1">Starting prices, not mystery quotes</Reveal>
           <Reveal as="p">
-            Every project is different. Here's where each service starts, so you know if we're a fit
-            before we talk.
+            Buyers compare India agencies on clarity. These floors help you budget. Final quotes are
+            fixed or phased after discovery.
           </Reveal>
-          <p className="review-banner">
-            <Link to="/free-website-review/">Not sure what you need? Book a free website review call.</Link>
-          </p>
+          <div className="hero-cta" style={{ marginTop: '1.75rem' }}>
+            <MagneticButton to="/contact" className="btn btn-primary">
+              Get a scoped quote
+            </MagneticButton>
+            <MagneticButton to="/services/" className="btn btn-ghost">
+              Browse services
+            </MagneticButton>
+          </div>
         </div>
       </PageHero>
       <section className="section" style={{ paddingTop: 0 }}>
@@ -121,91 +178,42 @@ export function Pricing() {
             whileInView="show"
             viewport={{ once: true }}
           >
-            {PRICING_CARDS.map((card) => (
+            {PRICE_CARDS.map((p) => (
               <motion.article
-                key={card.title}
-                className="price-card"
+                key={p.title}
+                className={`price-card${p.featured ? ' is-featured' : ''}`}
                 variants={scaleIn}
                 whileHover={{ y: -10, scale: 1.02 }}
               >
-                <h3>{card.title}</h3>
-                {card.lines.map((line, i) => (
-                  <p key={line} className={i === 0 ? 'from' : undefined}>
-                    {line}
-                  </p>
-                ))}
-                <MagneticButton to="/contact/" className="btn btn-primary">
-                  Get a Quote
+                <h3>{p.title}</h3>
+                <ul>
+                  {p.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <MagneticButton
+                  href={BOOKING_URL}
+                  external
+                  className={`btn ${p.featured ? 'btn-primary' : 'btn-ghost'}`}
+                >
+                  <CalendarIcon size={16} />
+                  Book a call for pricing
                 </MagneticButton>
               </motion.article>
             ))}
           </motion.div>
-          <p className="section-note">{PRICING_NOTE}</p>
-        </div>
-      </section>
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <Reveal className="section-kicker">FAQ</Reveal>
-          <Reveal className="section-title" as="h2">
-            Questions about starting prices
-          </Reveal>
-          <div className="faq">
-            {PRICING_FAQS.map(([q, a], i) => (
-              <Reveal key={q} as="details" delay={i * 0.05}>
-                <summary>{q}</summary>
-                <p>{a}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
-  )
-}
-
-const REVIEW_CHECKS = [
-  'Speed',
-  'Mobile experience',
-  'Google search visibility',
-  'AI search visibility',
-  "What's stopping visitors from contacting you",
-]
-
-export function FreeWebsiteReview() {
-  return (
-    <>
-      <PageHero>
-        <div className="container">
-          <Reveal className="section-kicker">Free website review</Reveal>
-          <Reveal as="h1">Get a free website review call.</Reveal>
-          <Reveal as="p">
-            Book a short call and we'll review your current website live, covering speed, mobile,
-            Google and AI search visibility, and what's stopping visitors from contacting you.
-          </Reveal>
-          <div className="hero-cta" style={{ marginTop: '1.75rem' }}>
-            <MagneticButton href={BOOKING_URL} external className="btn btn-primary">
-              <CalendarIcon />
-              Book my free review
-            </MagneticButton>
-          </div>
-        </div>
-      </PageHero>
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container contact-grid">
-          <div>
-            <Reveal as="h2" className="section-title">
-              What we check
+          <div className="prose" style={{ marginTop: '2.5rem' }}>
+            <Reveal as="h2">What changes the number</Reveal>
+            <Reveal as="p">
+              Integrations, compliance, bilingual content, offline/desktop needs, and how finished
+              your requirements already are. We would rather quote honestly than win a fake low bid.
             </Reveal>
-            <ul className="check-list">
-              {REVIEW_CHECKS.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p className="section-note">The review happens on the call.</p>
+            <p>
+              <MagneticButton to="/contact" className="btn btn-primary">
+                Get a fixed or phased quote
+              </MagneticButton>
+            </p>
           </div>
-          <Reveal variants={fadeUp}>
-            <ContactForm variant="review" source="easypeezetech.com/free-website-review" />
-          </Reveal>
         </div>
       </section>
     </>
@@ -234,7 +242,7 @@ export function Contact() {
             <Reveal as="h2">How we reply</Reveal>
             <Reveal as="p">
               This form emails the EasyPeeze team directly and confirms on this page once it is sent.
-              Prefer email? Write <a href={`mailto:${EMAIL}`}>{EMAIL}</a> with your brief.
+              Prefer email? Write <a href={`mailto:${EMAIL}`}>{EMAIL}</a> with your brief. For grievances, email <a href="mailto:grievance@easypeezetech.com">grievance@easypeezetech.com</a>.
             </Reveal>
             <Reveal as="h2">What happens next</Reveal>
             <ul>
@@ -243,11 +251,11 @@ export function Contact() {
               <li>We agree fixed or phased pricing before build starts</li>
             </ul>
             <p>
-              <Link to="/pricing/">See starting prices</Link> if you want ballpark numbers first.
+              <Link to="/pricing">See starting prices</Link> if you want ballpark numbers first.
             </p>
             <p className="section-note">
               By submitting, you agree we may contact you about your enquiry. See our{' '}
-              <Link to="/privacy/">privacy policy</Link> and <Link to="/terms/">terms</Link>.
+              <Link to="/privacy">privacy policy</Link> and <Link to="/terms">terms</Link>.
             </p>
           </div>
         </div>
