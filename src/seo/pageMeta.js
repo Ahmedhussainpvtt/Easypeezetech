@@ -269,12 +269,12 @@ export function metaForPath(pathname) {
   if (blogMatch) {
     const post = getPost(blogMatch[1])
     if (post) {
-      const title = `${post.title} | ${BRAND}`
+      const title = post.seoTitle || `${post.title} | ${BRAND}`
       const image = `${SITE}/assets/${post.image || post.coverFallback || 'og-image.jpg'}`
       return {
         path,
         title,
-        desc: post.desc,
+        desc: post.seoDesc || post.desc,
         keywords: post.keywords,
         canonical: abs(path),
         ogImage: image,
