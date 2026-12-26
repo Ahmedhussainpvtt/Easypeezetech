@@ -44,7 +44,8 @@ export default [
     "short": "Answer engine optimization: showing up in short answer results.",
     "long": "AEO (answer engine optimization) is writing and structuring content so search systems can use it as a direct answer. EasyPeeze Technologies builds FAQ-style proof pages that help AEO.",
     "seoTitle": "AEO Meaning: Answer Engine Optimization | EasyPeeze Technologies",
-    "seoDesc": "What AEO means in marketing: answer engine optimization helps your business appear in direct answers from Google, voice assistants and AI search tools."
+    "seoDesc": "What AEO means in marketing: answer engine optimization helps your business appear in direct answers from Google, voice assistants and AI search tools.",
+    "readMore": [["how SEO, AEO and GEO differ", "/faq/seo-aeo-geo-explained"]]
   },
   {
     "slug": "geo-generative-engine-optimization",

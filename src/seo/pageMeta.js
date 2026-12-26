@@ -358,8 +358,11 @@ function crawlFaqHub() {
 }
 
 function crawlFaqTopic(topic) {
+  const more = (topic.readMore || [])
+    .map(([label, to]) => `<a href="${esc(to)}/">${esc(label)}</a>`)
+    .join(', ')
   return `<h1>${esc(topic.title)}</h1><p>${esc(topic.desc)}</p>
-${topic.qs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}`
+${topic.qs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}${more ? `<p>Related: ${more}</p>` : ''}`
 }
 
 function crawlGlossaryHub() {
@@ -368,7 +371,10 @@ ${glossaryTerms.map((t) => `<a href="/glossary/${t.slug}/"><strong>${esc(t.title
 }
 
 function crawlTerm(term) {
-  return `<h1>${esc(term.title)}</h1>${term.answer ? `<p>${esc(term.answer)}</p>` : ''}<p>${esc(term.short)}</p><h2>Definition</h2><p>${esc(term.long)}</p>`
+  const more = (term.readMore || [])
+    .map(([label, to]) => `<a href="${esc(to)}/">${esc(label)}</a>`)
+    .join(', ')
+  return `<h1>${esc(term.title)}</h1>${term.answer ? `<p>${esc(term.answer)}</p>` : ''}<p>${esc(term.short)}</p><h2>Definition</h2><p>${esc(term.long)}</p>${more ? `<p>Related: ${more}</p>` : ''}`
 }
 
 function crawlService(s) {

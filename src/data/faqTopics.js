@@ -1435,6 +1435,7 @@ export default {
       "desc": "Simple definitions of SEO, AEO and GEO for Indian businesses that want to get found online and in AI answers.",
       "seoTitle": "SEO, AEO & GEO: Show Up in Google & ChatGPT | EasyPeeze",
       "seoDesc": "Plain-English guide to SEO, AEO and GEO from EasyPeeze Technologies for Indian businesses: rank on Google and get cited in ChatGPT and AI search.",
+      "readMore": [["SEO and AEO retainer in India", "/faq/seo-retainer-india"]],
       "qs": [
         [
           "What is SEO?",
