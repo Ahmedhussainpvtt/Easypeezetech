@@ -592,13 +592,13 @@ a.nav-cta {
 }
 
 .hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.6rem, 3.4vw, 2.55rem);
+  font-family: "Sora", "Syne Fallback", system-ui, sans-serif;
+  font-size: clamp(1.58rem, 3.35vw, 2.52rem);
   line-height: 1.22;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.04em;
   max-width: min(100%, 16.5ch);
   margin: 0 0 1rem;
-  font-weight: 700;
+  font-weight: 800;
   overflow: visible;
   padding-bottom: 0.06em;
 }
@@ -3465,7 +3465,7 @@ body::after {
   }
   .hero-title {
     max-width: none;
-    font-size: clamp(1.5rem, 6.4vw, 2.1rem);
+    font-size: clamp(1.48rem, 6.35vw, 2.08rem);
   }
   .hero-cta {
     margin-bottom: 0.25rem;
