@@ -216,15 +216,14 @@ export function metaForPath(pathname) {
   if (faqMatch) {
     const topic = faqData.topics.find((t) => t.slug === faqMatch[1])
     if (topic) {
-      const title = topic.seoTitle || `${topic.title} | FAQ | ${BRAND}`
-      const desc = topic.seoDesc || topic.desc
+      const title = `${topic.title} | FAQ | ${BRAND}`
       return {
         path,
         title,
-        desc,
+        desc: topic.desc,
         keywords: `${topic.title}, ${BRAND} FAQ, software FAQ India`,
         canonical: abs(path),
-        jsonld: [orgGraph(abs(path), title, desc), faqJsonLd(topic.qs)],
+        jsonld: [orgGraph(abs(path), title, topic.desc), faqJsonLd(topic.qs)],
         crawlHtml: crawlFaqTopic(topic),
       }
     }
@@ -234,11 +233,11 @@ export function metaForPath(pathname) {
   if (glossMatch) {
     const term = glossaryTerms.find((t) => t.slug === glossMatch[1])
     if (term) {
-      const title = term.seoTitle || `${term.title} | Glossary | ${BRAND}`
+      const title = `${term.title} | Glossary | ${BRAND}`
       return {
         path,
         title,
-        desc: term.seoDesc || term.short,
+        desc: term.short,
         keywords: `${term.title}, ${term.title} meaning, ${term.title} definition, ${BRAND}`,
         canonical: abs(path),
         jsonld: [termJsonLd(term, abs(path))],
@@ -269,12 +268,12 @@ export function metaForPath(pathname) {
   if (blogMatch) {
     const post = getPost(blogMatch[1])
     if (post) {
-      const title = post.seoTitle || `${post.title} | ${BRAND}`
+      const title = `${post.title} | ${BRAND}`
       const image = `${SITE}/assets/${post.image || post.coverFallback || 'og-image.jpg'}`
       return {
         path,
         title,
-        desc: post.seoDesc || post.desc,
+        desc: post.desc,
         keywords: post.keywords,
         canonical: abs(path),
         ogImage: image,
@@ -361,7 +360,6 @@ function crawlHome() {
   return `<h1>${esc(BRAND)}</h1>
 <p>Custom software, mobile apps, websites, desktop apps, SEO, AEO, GEO, and workflow automation for startups and growing businesses in India and worldwide.</p>
 <ul>${SERVICES.map((s) => `<li><a href="/services/${s.slug}/">${esc(s.title)}</a> - ${esc(s.desc)}</li>`).join('')}</ul>
-<p><a href="/faq/seo-aeo-geo-explained/">how SEO, AEO and GEO differ</a></p>
 <section><h2>FAQs</h2>${HOME_FAQS.map(
     (f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`,
   ).join('')}</section>`
@@ -391,11 +389,8 @@ function crawlFaqHub() {
 }
 
 function crawlFaqTopic(topic) {
-  const more = (topic.readMore || [])
-    .map(([label, to]) => `<a href="${esc(to)}/">${esc(label)}</a>`)
-    .join(', ')
   return `<h1>${esc(topic.title)}</h1><p>${esc(topic.desc)}</p>
-${topic.qs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}${more ? `<p>Related: ${more}</p>` : ''}`
+${topic.qs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}`
 }
 
 function crawlGlossaryHub() {
@@ -404,10 +399,7 @@ ${glossaryTerms.map((t) => `<a href="/glossary/${t.slug}/"><strong>${esc(t.title
 }
 
 function crawlTerm(term) {
-  const more = (term.readMore || [])
-    .map(([label, to]) => `<a href="${esc(to)}/">${esc(label)}</a>`)
-    .join(', ')
-  return `<h1>${esc(term.title)}</h1><p>${esc(term.short)}</p><h2>Definition</h2><p>${esc(term.long)}</p>${more ? `<p>Related: ${more}</p>` : ''}`
+  return `<h1>${esc(term.title)}</h1><p>${esc(term.short)}</p><h2>Definition</h2><p>${esc(term.long)}</p>`
 }
 
 function crawlPricing() {
@@ -428,7 +420,7 @@ function crawlService(s) {
 ${(s.features || []).map((f) => `<h2>${esc(f.title)}</h2><p>${esc(f.text)}</p>`).join('')}
 <section><h2>${esc(s.section?.faq_h2 || 'FAQ')}</h2>${(s.faqs || [])
     .map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`)
-    .join('')}</section>${s.slug === 'seo-aeo-geo' ? `<p>Related: <a href=\"/faq/seo-aeo-geo-explained/\">how SEO, AEO and GEO differ</a></p>` : ''}`
+    .join('')}</section>`
 }
 
 function crawlBlogHub() {

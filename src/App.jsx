@@ -65,7 +65,6 @@ export default function App() {
     document.querySelectorAll('[data-seo-static]').forEach((el) => el.remove())
   }, [location.pathname])
 
-
   return (
     <>
       {mounted && (

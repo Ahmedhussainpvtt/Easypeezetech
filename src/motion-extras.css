@@ -297,7 +297,6 @@
 main {
   position: relative;
   z-index: 1;
-  padding-right: var(--dock-clear-right);
 }
 
 .footer {

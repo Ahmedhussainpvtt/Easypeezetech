@@ -406,8 +406,6 @@ const posts = [
   {
     slug: 'affordable-mobile-app-development-india-startups',
     title: 'Affordable Mobile App Development for Indian Startups',
-    seoTitle: 'Affordable Mobile App Development in India | EasyPeeze',
-    seoDesc: 'How Indian startups build cross-platform apps on a realistic budget: MVP scope, Flutter vs React Native, phased releases, and what cheap quotes hide.',
     date: '2026-11-30',
     updated: '2026-12-01',
     desc: 'How Indian startups keep mobile app costs under control: MVP scope, Flutter or React Native, phased releases, and what cheap quotes usually hide.',

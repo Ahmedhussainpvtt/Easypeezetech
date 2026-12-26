@@ -73,7 +73,7 @@ export function BlogHub() {
           </motion.div>
           <p className="section-note" style={{ marginTop: '2rem' }}>
             Prefer short answers? Open the <Link to="/faq">FAQ hub</Link> or{' '}
-            <Link to="/contact/">contact {BRAND}</Link>.
+            <Link to="/contact">contact {BRAND}</Link>.
           </p>
         </div>
       </section>

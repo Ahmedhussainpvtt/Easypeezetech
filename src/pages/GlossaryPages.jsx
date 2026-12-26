@@ -40,7 +40,7 @@ export function GlossaryHub() {
           </motion.div>
           <p className="section-note" style={{ marginTop: '2rem' }}>
             Looking for questions instead of definitions? Visit the <Link to="/faq">FAQ hub</Link>{' '}
-            or <Link to="/contact/">contact us</Link>.
+            or <Link to="/contact">contact us</Link>.
           </p>
         </div>
       </section>
@@ -69,24 +69,13 @@ export function GlossaryTerm() {
         <div className="container prose">
           <h2>Definition</h2>
           <p>{term.long}</p>
-          {term.readMore && term.readMore.length > 0 && (
-            <p>
-              Related:{' '}
-              {term.readMore.map(([label, to], i) => (
-                <span key={to}>
-                  {i > 0 ? ', ' : ''}
-                  <Link to={to}>{label}</Link>
-                </span>
-              ))}
-            </p>
-          )}
           <h2>Why this matters when you hire {BRAND}</h2>
           <p>
             Clear language helps you shortlist the right vendor. This page exists so &quot;{term.title}&quot;
             maps to a real service and a real team at {BRAND}, not a vague buzzword.
           </p>
           <p>
-            <MagneticButton to="/contact/" className="btn btn-primary">
+            <MagneticButton to="/contact" className="btn btn-primary">
               Ask about {term.title.toLowerCase()}
             </MagneticButton>{' '}
             <MagneticButton to="/faq" className="btn btn-ghost">

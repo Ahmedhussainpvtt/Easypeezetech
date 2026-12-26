@@ -43,14 +43,6 @@ import {
 const SHOW_TESTIMONIALS = false
 const TESTIMONIALS = []
 
-// Homepage pricing teasers hide rupee lines. These three cards only had a price
-// line, so they need a short description with no amount.
-const HOME_PRICE_TEASER_DESC = {
-  'Custom Software': 'Tools built around how your team works, with source code handover.',
-  'SEO and AI Search': 'Get found on Google and in AI search answers.',
-  'Business Automation': 'Cut repetitive daily work by connecting the tools you already use.',
-}
-
 function Testimonials() {
   if (!SHOW_TESTIMONIALS || TESTIMONIALS.length === 0) return null
   return (
@@ -114,7 +106,6 @@ export default function Home() {
 
   return (
     <>
-    <div className="home-fold">
       <section
         className="hero"
         ref={heroRef}
@@ -176,12 +167,8 @@ export default function Home() {
             <li>Fixed starting prices</li>
             <li>Based in Hyderabad</li>
           </ul>
-          <p className="section-note">
-            Learn <Link to="/faq/seo-aeo-geo-explained/">how SEO, AEO and GEO differ</Link>.
-          </p>
         </div>
       </section>
-    </div>
 
       <ScrollMarquee items={MARQUEE} />
 
@@ -427,21 +414,16 @@ export default function Home() {
             Simple, honest pricing
           </Reveal>
           <div className="price-grid">
-            {PRICING_CARDS.map((card) => {
-              const lines = card.lines.filter(
-                (line) => !/₹|\bRs\.?\b|\bINR\b|^\s*(starts\s+)?from\b/i.test(line),
-              )
-              const desc = HOME_PRICE_TEASER_DESC[card.title]
-              return (
-                <article key={card.title} className="price-card">
-                  <h3>{card.title}</h3>
-                  {lines.map((line) => (
-                    <p key={line}>{line}</p>
-                  ))}
-                  {lines.length === 0 && desc ? <p>{desc}</p> : null}
-                </article>
-              )
-            })}
+            {PRICING_CARDS.map((card) => (
+              <article key={card.title} className="price-card">
+                <h3>{card.title}</h3>
+                {card.lines.map((line, i) => (
+                  <p key={line} className={i === 0 ? 'from' : undefined}>
+                    {line}
+                  </p>
+                ))}
+              </article>
+            ))}
           </div>
           <p style={{ marginTop: '1.5rem' }}>
             <Link to="/pricing/">See full pricing</Link>
@@ -476,6 +458,11 @@ export default function Home() {
                   <p>{s.desc}</p>
                   <span className="bento-go">Explore</span>
                 </Link>
+                {s.startsFrom ? (
+                  <Link className="bento-starts" to="/pricing/">
+                    Starts from {s.startsFrom}
+                  </Link>
+                ) : null}
               </TiltCard>
             ))}
           </motion.div>

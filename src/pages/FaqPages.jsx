@@ -50,7 +50,7 @@ export function FaqHub() {
           </div>
           <p className="section-note" style={{ marginTop: '2rem' }}>
             Need definitions? Open the <Link to="/glossary">glossary</Link>. Ready to talk?{' '}
-            <Link to="/contact/">Contact {BRAND}</Link>.
+            <Link to="/contact">Contact {BRAND}</Link>.
           </p>
         </div>
       </section>
@@ -84,17 +84,6 @@ export function FaqTopic() {
               </details>
             ))}
           </div>
-          {topic.readMore && topic.readMore.length > 0 && (
-            <p className="section-note" style={{ marginTop: '1.5rem' }}>
-              Related:{' '}
-              {topic.readMore.map(([label, to], i) => (
-                <span key={to}>
-                  {i > 0 ? ', ' : ''}
-                  <Link to={to}>{label}</Link>
-                </span>
-              ))}
-            </p>
-          )}
           <motion.div
             className="cta-band"
             style={{ marginTop: '2rem' }}
@@ -106,7 +95,7 @@ export function FaqTopic() {
               <h2>Still unsure?</h2>
               <p>Send your goals and constraints. We reply with fit and next steps.</p>
             </div>
-            <MagneticButton to="/contact/" className="btn btn-primary">
+            <MagneticButton to="/contact" className="btn btn-primary">
               Contact {BRAND}
             </MagneticButton>
           </motion.div>
