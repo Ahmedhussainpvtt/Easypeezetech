@@ -46,7 +46,7 @@ const chips = [
   ['GEO generative engine optimization', '/services/seo-aeo-geo'],
   ['business workflow automation', '/services/ai-automation'],
   ['desktop app development', '/services/desktop-apps'],
-  ['hire developers India', '/contact'],
+  ['hire developers India', '/contact/'],
 ]
 
 export default function Home() {
@@ -293,7 +293,7 @@ export default function Home() {
                     </motion.div>
                   ))}
                 </div>
-                <Link className="work-link" to="/contact">
+                <Link className="work-link" to="/contact/">
                   Start a similar brief
                 </Link>
               </TiltCard>
@@ -315,7 +315,7 @@ export default function Home() {
               Share goals, links and budget range. We reply with fit, timeline and a fixed or phased
               path.
             </p>
-            <MagneticButton to="/contact" className="btn btn-primary">
+            <MagneticButton to="/contact/" className="btn btn-primary">
               Talk to us
             </MagneticButton>
           </TiltCard>
@@ -393,7 +393,7 @@ export default function Home() {
             <MagneticButton to="/pricing" className="btn btn-primary">
               See full pricing
             </MagneticButton>{' '}
-            <MagneticButton to="/contact" className="btn btn-ghost">
+            <MagneticButton to="/contact/" className="btn btn-ghost">
               Request a fixed quote
             </MagneticButton>
           </p>
@@ -505,7 +505,7 @@ export default function Home() {
               <p>Send a short brief. We reply with fit, timeline and a clear commercial path.</p>
             </div>
             <div className="cta-actions">
-              <MagneticButton to="/contact" className="btn btn-primary">
+              <MagneticButton to="/contact/" className="btn btn-primary">
                 Contact EasyPeeze Technologies
               </MagneticButton>
             </div>

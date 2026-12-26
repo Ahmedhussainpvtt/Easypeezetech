@@ -1433,6 +1433,8 @@ export default {
       "slug": "seo-aeo-geo-explained",
       "title": "What are SEO, AEO and GEO?",
       "desc": "Simple definitions of SEO, AEO and GEO for Indian businesses that want to get found online and in AI answers.",
+      "seoTitle": "SEO, AEO & GEO: Show Up in Google & ChatGPT | EasyPeeze",
+      "seoDesc": "Plain-English guide to SEO, AEO and GEO from EasyPeeze Technologies for Indian businesses: rank on Google and get cited in ChatGPT and AI search.",
       "qs": [
         [
           "What is SEO?",
@@ -1610,6 +1612,8 @@ export default {
       "slug": "seo-retainer-india",
       "title": "How much is an SEO retainer in India?",
       "desc": "Monthly SEO and visibility pricing guidance from EasyPeeze Technologies.",
+      "seoTitle": "SEO and AEO Retainer in India: What You Get | FAQ",
+      "seoDesc": "What an SEO and AEO retainer covers for Indian businesses, how monthly work is scoped, and how to get a quote from EasyPeeze Technologies.",
       "qs": [
         [
           "How much is SEO per month?",

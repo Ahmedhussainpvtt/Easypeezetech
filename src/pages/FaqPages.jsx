@@ -50,7 +50,7 @@ export function FaqHub() {
           </div>
           <p className="section-note" style={{ marginTop: '2rem' }}>
             Need definitions? Open the <Link to="/glossary">glossary</Link>. Ready to talk?{' '}
-            <Link to="/contact">Contact {BRAND}</Link>.
+            <Link to="/contact/">Contact {BRAND}</Link>.
           </p>
         </div>
       </section>
@@ -95,7 +95,7 @@ export function FaqTopic() {
               <h2>Still unsure?</h2>
               <p>Send your goals and constraints. We reply with fit and next steps.</p>
             </div>
-            <MagneticButton to="/contact" className="btn btn-primary">
+            <MagneticButton to="/contact/" className="btn btn-primary">
               Contact {BRAND}
             </MagneticButton>
           </motion.div>

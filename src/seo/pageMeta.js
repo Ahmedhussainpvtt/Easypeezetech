@@ -198,14 +198,15 @@ export function metaForPath(pathname) {
   if (faqMatch) {
     const topic = faqData.topics.find((t) => t.slug === faqMatch[1])
     if (topic) {
-      const title = `${topic.title} | FAQ | ${BRAND}`
+      const title = topic.seoTitle || `${topic.title} | FAQ | ${BRAND}`
+      const desc = topic.seoDesc || topic.desc
       return {
         path,
         title,
-        desc: topic.desc,
+        desc,
         keywords: `${topic.title}, ${BRAND} FAQ, software FAQ India`,
         canonical: abs(path),
-        jsonld: [orgGraph(abs(path), title, topic.desc), faqJsonLd(topic.qs)],
+        jsonld: [orgGraph(abs(path), title, desc), faqJsonLd(topic.qs)],
         crawlHtml: crawlFaqTopic(topic),
       }
     }
@@ -215,11 +216,11 @@ export function metaForPath(pathname) {
   if (glossMatch) {
     const term = glossaryTerms.find((t) => t.slug === glossMatch[1])
     if (term) {
-      const title = `${term.title} | Glossary | ${BRAND}`
+      const title = term.seoTitle || `${term.title} | Glossary | ${BRAND}`
       return {
         path,
         title,
-        desc: term.short,
+        desc: term.seoDesc || term.short,
         keywords: `${term.title}, ${term.title} meaning, ${term.title} definition, ${BRAND}`,
         canonical: abs(path),
         jsonld: [termJsonLd(term, abs(path))],
@@ -250,18 +251,19 @@ export function metaForPath(pathname) {
   if (blogMatch) {
     const post = getPost(blogMatch[1])
     if (post) {
-      const title = `${post.title} | ${BRAND}`
+      const title = post.seoTitle || `${post.title} | ${BRAND}`
+      const desc = post.seoDesc || post.desc
       const image = `${SITE}/assets/${post.image || post.coverFallback || 'og-image.jpg'}`
       return {
         path,
         title,
-        desc: post.desc,
+        desc,
         keywords: post.keywords,
         canonical: abs(path),
         ogImage: image,
         ogType: 'article',
         jsonld: [
-          orgGraph(abs(path), title, post.desc),
+          orgGraph(abs(path), title, desc),
           articleJsonLd(post, abs(path), image),
           faqJsonLd(post.faqs || []),
         ],

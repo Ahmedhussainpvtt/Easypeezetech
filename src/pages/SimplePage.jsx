@@ -94,7 +94,7 @@ export function About() {
             to the people who hire us, and actually loves seeing customers win.
           </Reveal>
           <div className="hero-cta" style={{ marginTop: '1.75rem' }}>
-            <MagneticButton to="/contact" className="btn btn-primary">
+            <MagneticButton to="/contact/" className="btn btn-primary">
               Work with us
             </MagneticButton>
             <MagneticButton to="/pricing" className="btn btn-ghost">
@@ -137,7 +137,7 @@ export function About() {
             East, the UK, the US and beyond.
           </Reveal>
           <p>
-            <MagneticButton to="/contact" className="btn btn-primary">
+            <MagneticButton to="/contact/" className="btn btn-primary">
               Work with us
             </MagneticButton>
           </p>
@@ -159,7 +159,7 @@ export function Pricing() {
             fixed or phased after discovery.
           </Reveal>
           <div className="hero-cta" style={{ marginTop: '1.75rem' }}>
-            <MagneticButton to="/contact" className="btn btn-primary">
+            <MagneticButton to="/contact/" className="btn btn-primary">
               Get a scoped quote
             </MagneticButton>
             <MagneticButton to="/services/" className="btn btn-ghost">
@@ -209,7 +209,7 @@ export function Pricing() {
               your requirements already are. We would rather quote honestly than win a fake low bid.
             </Reveal>
             <p>
-              <MagneticButton to="/contact" className="btn btn-primary">
+              <MagneticButton to="/contact/" className="btn btn-primary">
                 Get a fixed or phased quote
               </MagneticButton>
             </p>

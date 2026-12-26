@@ -40,7 +40,7 @@ export function GlossaryHub() {
           </motion.div>
           <p className="section-note" style={{ marginTop: '2rem' }}>
             Looking for questions instead of definitions? Visit the <Link to="/faq">FAQ hub</Link>{' '}
-            or <Link to="/contact">contact us</Link>.
+            or <Link to="/contact/">contact us</Link>.
           </p>
         </div>
       </section>
@@ -75,7 +75,7 @@ export function GlossaryTerm() {
             maps to a real service and a real team at {BRAND}, not a vague buzzword.
           </p>
           <p>
-            <MagneticButton to="/contact" className="btn btn-primary">
+            <MagneticButton to="/contact/" className="btn btn-primary">
               Ask about {term.title.toLowerCase()}
             </MagneticButton>{' '}
             <MagneticButton to="/faq" className="btn btn-ghost">
