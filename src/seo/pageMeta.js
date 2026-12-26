@@ -343,6 +343,7 @@ function crawlHome() {
   return `<h1>${esc(BRAND)}</h1>
 <p>Custom software, mobile apps, websites, desktop apps, SEO, AEO, GEO, and workflow automation for startups and growing businesses in India and worldwide.</p>
 <ul>${SERVICES.map((s) => `<li><a href="/services/${s.slug}/">${esc(s.title)}</a> - ${esc(s.desc)}</li>`).join('')}</ul>
+<p><a href="/faq/seo-aeo-geo-explained/">how SEO, AEO and GEO differ</a></p>
 <section><h2>FAQs</h2>${(faqData.preview || [])
     .slice(0, 12)
     .map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`)
@@ -383,7 +384,7 @@ function crawlService(s) {
 ${(s.features || []).map((f) => `<h2>${esc(f.title)}</h2><p>${esc(f.text)}</p>`).join('')}
 <section><h2>${esc(s.section?.faq_h2 || 'FAQ')}</h2>${(s.faqs || [])
     .map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`)
-    .join('')}</section>`
+    .join('')}</section>${s.slug === 'seo-aeo-geo' ? `<p>Related: <a href=\"/faq/seo-aeo-geo-explained/\">how SEO, AEO and GEO differ</a></p>` : ''}`
 }
 
 function crawlBlogHub() {
