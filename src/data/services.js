@@ -1,4 +1,4 @@
-import { BRAND, SERVICES } from './site.js'
+import { BRAND } from './site.js'
 
 const FEAT_KICKERS = ['Outcome', 'Process', 'Strategy', 'Coverage']
 
@@ -441,7 +441,6 @@ export function getService(slug) {
   const page = PAGES[slug]
   if (!page) return null
   const imgs = IMAGES[slug]
-  const listed = SERVICES.find((item) => item.slug === slug)
   const features = page.features.map((f, i) => ({
     ...f,
     kicker: FEAT_KICKERS[i % FEAT_KICKERS.length],
@@ -453,7 +452,6 @@ export function getService(slug) {
     imgs,
     features,
     engage: ENGAGE,
-    startsFrom: listed?.startsFrom || '',
     others: Object.entries(PAGES)
       .filter(([s]) => s !== slug)
       .map(([s, p]) => ({ slug: s, title: p.navTitle })),

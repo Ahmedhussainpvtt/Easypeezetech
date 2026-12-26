@@ -1,5 +1,5 @@
 export default {
-  "count": 389,
+  "count": 390,
   "topicCount": 56,
   "topics": [
     {
@@ -912,12 +912,16 @@ export default {
           "Goals, links, must-haves, timeline and budget range. EasyPeeze Technologies delivers fixed milestones, weekly demos, and 100% source code and IP handover to your team."
         ],
         [
-          "Do you offer a free website review call?",
-          "Yes. Book a short call and we'll review your current website live, covering speed, mobile, Google and AI search visibility, and what's stopping visitors from contacting you. Visit our free website review page to book."
+          "Do you offer a free strategy call?",
+          "Yes. We discuss fit before you pay. EasyPeeze Technologies delivers fixed milestones, weekly demos, and 100% source code and IP handover to your team."
         ],
         [
           "Do you take emergency same-day builds?",
           "Rarely. Quality needs a real plan. We will say if a rush is unrealistic. EasyPeeze Technologies delivers fixed milestones, weekly demos, and 100% source code and IP handover to your team."
+        ],
+        [
+          "Can I WhatsApp you?",
+          "Start with the form or email so briefs are tracked. Chat can follow after kickoff. EasyPeeze Technologies ships production Android and iOS builds with clean architecture, Play Store/App Store readiness, and full source-code IP ownership."
         ],
         [
           "Where are you based?",
@@ -1431,7 +1435,6 @@ export default {
       "desc": "Simple definitions of SEO, AEO and GEO for Indian businesses that want to get found online and in AI answers.",
       "seoTitle": "SEO, AEO & GEO: Show Up in Google & ChatGPT | EasyPeeze",
       "seoDesc": "Plain-English guide to SEO, AEO and GEO from EasyPeeze Technologies for Indian businesses: rank on Google and get cited in ChatGPT and AI search.",
-      "readMore": [["SEO and AEO retainer in India", "/faq/seo-retainer-india"], ["how to build FAQ pages that AI search actually cites", "/blog/faq-pages-ai-search-citations-india"]],
       "qs": [
         [
           "What is SEO?",
@@ -1456,10 +1459,6 @@ export default {
         [
           "Where should I start?",
           "Fix technical basics, publish clear service pages and FAQs, then expand content clusters. EasyPeeze Technologies pairs clean HTML, JSON-LD schema, llms.txt, and Bing/Google indexing so pages are citable across traditional and AI search."
-        ],
-        [
-          "How do I get my company to show up in ChatGPT and AI search results?",
-          "Start by making sure Google and Bing can crawl and index your site, because AI search tools draw on pages they can reach. Then write clear service pages and FAQ answers that say what your company offers, where you work and what a project includes, in the plain language buyers use. Keep your company name, services and contact details consistent across your site and profiles. Add structured data such as FAQ and organisation schema, and keep an llms.txt summary so your pages are easy to read and cite. Results vary by tool and query, so review what AI answers say about you over time. To talk it through with EasyPeeze Technologies, use the contact button on this page."
         ]
       ]
     },

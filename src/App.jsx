@@ -65,7 +65,6 @@ export default function App() {
     document.querySelectorAll('[data-seo-static]').forEach((el) => el.remove())
   }, [location.pathname])
 
-
   return (
     <>
       {mounted && (
@@ -92,7 +91,6 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="about" element={<Page mod={simple} name="About" />} />
             <Route path="pricing" element={<Page mod={simple} name="Pricing" />} />
-            <Route path="free-website-review" element={<Page mod={simple} name="FreeWebsiteReview" />} />
             <Route path="contact" element={<Page mod={simple} name="Contact" />} />
             <Route path="blog" element={<Page mod={blog} name="BlogHub" />} />
             <Route path="blog/:slug" element={<Page mod={blog} name="BlogPost" />} />

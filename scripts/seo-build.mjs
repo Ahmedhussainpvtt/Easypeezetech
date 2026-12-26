@@ -195,6 +195,7 @@ const urls = routes.map((r) => {
 })
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
 writeFileSync(join(dist, 'sitemap.xml'), sitemap, 'utf8')
+writeFileSync(join(dist, 'sitemaps.xml'), sitemap, 'utf8')
 
 // Real static file so Pages never serves 404.html as robots.txt. Explicitly allows Bing and AI crawlers.
 const robots = `User-agent: *
@@ -305,7 +306,6 @@ for (const name of ['CNAME', '.nojekyll']) {
   const { readdirSync, writeFileSync: writeStub } = await import('node:fs')
   const skip = new Set(['.git', '.github', 'node_modules'])
   const map = {
-    '/services/seo/': '/services/seo-aeo-geo/',
     '/assets/': '/',
     '/images/': '/',
     '/fonts/': '/',

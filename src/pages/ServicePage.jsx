@@ -95,16 +95,11 @@ export default function ServicePage({ slug }) {
             </motion.div>
             <motion.h1 variants={fadeLeft}>{s.h1}</motion.h1>
             <motion.p variants={fadeUp}>{s.desc}</motion.p>
-            {s.startsFrom ? (
-              <motion.p className="service-starts" variants={fadeUp}>
-                <Link to="/pricing/">Starts from {s.startsFrom}</Link>
-              </motion.p>
-            ) : null}
             <motion.div className="hero-cta" style={{ marginTop: '1.75rem' }} variants={fadeUp}>
               <MagneticButton to="/contact/" className="btn btn-primary">
                 Get a project quote
               </MagneticButton>
-              <MagneticButton to="/pricing/" className="btn btn-ghost">
+              <MagneticButton to="/pricing" className="btn btn-ghost">
                 View pricing
               </MagneticButton>
             </motion.div>
@@ -294,11 +289,6 @@ export default function ServicePage({ slug }) {
               </Reveal>
             ))}
           </div>
-          {slug === 'seo-aeo-geo' && (
-            <p className="section-note" style={{ marginTop: '1.5rem' }}>
-              Related: <Link to="/faq/seo-aeo-geo-explained/">how SEO, AEO and GEO differ</Link>
-            </p>
-          )}
         </div>
       </section>
     </>
