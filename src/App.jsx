@@ -65,7 +65,6 @@ export default function App() {
     document.querySelectorAll('[data-seo-static]').forEach((el) => el.remove())
   }, [location.pathname])
 
-  const isHome = location.pathname === '/' || location.pathname === ''
 
   return (
     <>
@@ -75,7 +74,7 @@ export default function App() {
         </Suspense>
       )}
       <ScrollToTop />
-      {!isHome && <ScrollProgress />}
+      <ScrollProgress />
       {idle && (
         <Suspense fallback={null}>
           <Decor />
@@ -84,7 +83,6 @@ export default function App() {
       <Header />
       <motion.main
         key={location.pathname}
-        className={isHome ? 'main--fold' : undefined}
         variants={pageVariants}
         initial={isFirstLoad() ? false : 'initial'}
         animate="animate"
@@ -110,7 +108,7 @@ export default function App() {
           </Routes>
         </Suspense>
       </motion.main>
-      {!isHome && <Footer />}
+      <Footer />
       <Dock />
     </>
   )
