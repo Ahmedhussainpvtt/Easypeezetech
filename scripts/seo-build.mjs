@@ -343,7 +343,7 @@ for (const name of ['CNAME', '.nojekyll']) {
     const dir = join(dist, urlDir.replace(/^\//, '').replace(/\/$/, ''))
     writeStub(
       join(dir, 'index.html'),
-      `<!DOCTYPE html>\n<html lang="en-IN"><head>\n<meta charset="utf-8" />\n<meta name="robots" content="noindex" />\n<link rel="canonical" href="${targetAbs}" />\n<meta http-equiv="refresh" content="0; url=${targetAbs}" />\n<title>Moved</title>\n</head><body><p><a href="${targetAbs}">Continue</a></p></body></html>\n`,
+      `<!DOCTYPE html>\n<html lang="en-IN"><head>\n<meta charset="utf-8" />\n<meta name="robots" content="noindex" />\n<link rel="canonical" href="${targetAbs}" />\n<meta http-equiv="refresh" content="0; url=${targetAbs}" />\n<title>Moved</title>\n</head><body><h1>Moved</h1><p><a href="${targetAbs}">Continue</a></p></body></html>\n`,
       'utf8',
     )
     console.log(`dir-index stub: ${urlDir} → ${targetPath}`)
