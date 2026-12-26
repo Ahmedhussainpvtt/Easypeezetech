@@ -84,6 +84,17 @@ export function FaqTopic() {
               </details>
             ))}
           </div>
+          {topic.readMore && topic.readMore.length > 0 && (
+            <p className="section-note" style={{ marginTop: '1.5rem' }}>
+              Related:{' '}
+              {topic.readMore.map(([label, to], i) => (
+                <span key={to}>
+                  {i > 0 ? ', ' : ''}
+                  <Link to={to}>{label}</Link>
+                </span>
+              ))}
+            </p>
+          )}
           <motion.div
             className="cta-band"
             style={{ marginTop: '2rem' }}

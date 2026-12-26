@@ -216,14 +216,15 @@ export function metaForPath(pathname) {
   if (faqMatch) {
     const topic = faqData.topics.find((t) => t.slug === faqMatch[1])
     if (topic) {
-      const title = `${topic.title} | FAQ | ${BRAND}`
+      const title = topic.seoTitle || `${topic.title} | FAQ | ${BRAND}`
+      const desc = topic.seoDesc || topic.desc
       return {
         path,
         title,
-        desc: topic.desc,
+        desc,
         keywords: `${topic.title}, ${BRAND} FAQ, software FAQ India`,
         canonical: abs(path),
-        jsonld: [orgGraph(abs(path), title, topic.desc), faqJsonLd(topic.qs)],
+        jsonld: [orgGraph(abs(path), title, desc), faqJsonLd(topic.qs)],
         crawlHtml: crawlFaqTopic(topic),
       }
     }
@@ -389,8 +390,11 @@ function crawlFaqHub() {
 }
 
 function crawlFaqTopic(topic) {
+  const more = (topic.readMore || [])
+    .map(([label, to]) => `<a href="${esc(to)}/">${esc(label)}</a>`)
+    .join(', ')
   return `<h1>${esc(topic.title)}</h1><p>${esc(topic.desc)}</p>
-${topic.qs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}`
+${topic.qs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}${more ? `<p>Related: ${more}</p>` : ''}`
 }
 
 function crawlGlossaryHub() {
@@ -399,7 +403,10 @@ ${glossaryTerms.map((t) => `<a href="/glossary/${t.slug}/"><strong>${esc(t.title
 }
 
 function crawlTerm(term) {
-  return `<h1>${esc(term.title)}</h1><p>${esc(term.short)}</p><h2>Definition</h2><p>${esc(term.long)}</p>`
+  const more = (term.readMore || [])
+    .map(([label, to]) => `<a href="${esc(to)}/">${esc(label)}</a>`)
+    .join(', ')
+  return `<h1>${esc(term.title)}</h1><p>${esc(term.short)}</p><h2>Definition</h2><p>${esc(term.long)}</p>${more ? `<p>Related: ${more}</p>` : ''}`
 }
 
 function crawlPricing() {

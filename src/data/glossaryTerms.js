@@ -39,7 +39,8 @@ export default [
     "slug": "aeo",
     "title": "AEO",
     "short": "Answer engine optimization: showing up in short answer results.",
-    "long": "AEO (answer engine optimization) is writing and structuring content so search systems can use it as a direct answer. EasyPeeze Technologies builds FAQ-style proof pages that help AEO."
+    "long": "AEO (answer engine optimization) is writing and structuring content so search systems can use it as a direct answer. EasyPeeze Technologies builds FAQ-style proof pages that help AEO.",
+    "readMore": [["how SEO, AEO and GEO differ", "/faq/seo-aeo-geo-explained"]]
   },
   {
     "slug": "geo-generative-engine-optimization",

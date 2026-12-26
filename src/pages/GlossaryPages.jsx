@@ -69,6 +69,17 @@ export function GlossaryTerm() {
         <div className="container prose">
           <h2>Definition</h2>
           <p>{term.long}</p>
+          {term.readMore && term.readMore.length > 0 && (
+            <p>
+              Related:{' '}
+              {term.readMore.map(([label, to], i) => (
+                <span key={to}>
+                  {i > 0 ? ', ' : ''}
+                  <Link to={to}>{label}</Link>
+                </span>
+              ))}
+            </p>
+          )}
           <h2>Why this matters when you hire {BRAND}</h2>
           <p>
             Clear language helps you shortlist the right vendor. This page exists so &quot;{term.title}&quot;
