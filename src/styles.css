@@ -33,6 +33,20 @@
   --page-gutter: clamp(0.9rem, 1.8vw, 1.4rem);
   --header-h: 76px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dock-btn-size: 56px;
+  --dock-stack-gap: 0.65rem;
+  --dock-edge-right: 1rem;
+  --dock-edge-bottom: 1.25rem;
+  --dock-halo: 12px;
+  --dock-float: 6px;
+  --dock-clear-right: calc(
+    var(--dock-btn-size) + var(--dock-edge-right) + var(--dock-halo) + 0.65rem +
+      env(safe-area-inset-right, 0px)
+  );
+  --dock-clear-bottom: calc(
+    (var(--dock-btn-size) * 3) + (var(--dock-stack-gap) * 2) + var(--dock-edge-bottom) +
+      var(--dock-float) + var(--dock-halo) + 0.85rem + env(safe-area-inset-bottom, 0px)
+  );
 
   color-scheme: light;
   --bg: #f8fafc;
@@ -1722,7 +1736,7 @@ html.js-ready .band-visual.is-in {
 
 .footer {
   margin-top: 2rem;
-  padding: 2.75rem 0 6rem;
+  padding: 2.75rem var(--dock-clear-right) var(--dock-clear-bottom) 0;
   color: var(--muted);
   background: var(--bg-2);
   border: 1px solid var(--line-strong);
@@ -1967,8 +1981,8 @@ html.js-ready .band-visual.is-in {
 
 .sticky-dock {
   position: fixed;
-  right: calc(1rem + env(safe-area-inset-right, 0px) + var(--dock-vv-right, 0px));
-  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px) + var(--dock-vv-pad, 0px));
+  right: calc(var(--dock-edge-right) + env(safe-area-inset-right, 0px) + var(--dock-vv-right, 0px));
+  bottom: calc(var(--dock-edge-bottom) + env(safe-area-inset-bottom, 0px) + var(--dock-vv-pad, 0px));
   z-index: 120;
   display: flex;
   flex-direction: column;
@@ -3400,9 +3414,9 @@ body::after {
     margin-bottom: 0.15rem;
   }
   /* Keep Contact / Top clear of mobile browser chrome + home indicator */
-  .sticky-dock {
-    right: calc(0.85rem + env(safe-area-inset-right, 0px) + var(--dock-vv-right, 0px));
-    bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px) + var(--dock-vv-pad, 0px));
+  :root {
+    --dock-edge-right: 0.85rem;
+    --dock-edge-bottom: 1.75rem;
   }
   .pixel-row {
     justify-content: flex-start;
