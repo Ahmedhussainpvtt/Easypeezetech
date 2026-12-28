@@ -368,7 +368,7 @@ ${glossaryTerms.map((t) => `<a href="/glossary/${t.slug}/"><strong>${esc(t.title
 }
 
 function crawlTerm(term) {
-  return `<h1>${esc(term.title)}</h1><p>${esc(term.short)}</p><h2>Definition</h2><p>${esc(term.long)}</p>`
+  return `<h1>${esc(term.title)}</h1>${term.answer ? `<p>${esc(term.answer)}</p>` : ''}<p>${esc(term.short)}</p><h2>Definition</h2><p>${esc(term.long)}</p>`
 }
 
 function crawlService(s) {
