@@ -3051,6 +3051,16 @@ html.js-ready .band-visual.is-in {
   gap: 1.5rem;
 }
 
+.check-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.15rem;
+  color: var(--muted);
+}
+
+.check-list li + li {
+  margin-top: 0.4rem;
+}
+
 .form {
   display: grid;
   gap: 0.85rem;

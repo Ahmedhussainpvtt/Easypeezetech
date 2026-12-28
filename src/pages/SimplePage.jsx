@@ -220,6 +220,55 @@ export function Pricing() {
   )
 }
 
+const REVIEW_CHECKS = [
+  'Speed',
+  'Mobile experience',
+  'Google search visibility',
+  'AI search visibility',
+  "What's stopping visitors from contacting you",
+]
+
+export function FreeWebsiteReview() {
+  return (
+    <>
+      <PageHero>
+        <div className="container">
+          <Reveal className="section-kicker">Free website review</Reveal>
+          <Reveal as="h1">Get a free website review call.</Reveal>
+          <Reveal as="p">
+            Book a short call and we'll review your current website live, covering speed, mobile,
+            Google and AI search visibility, and what's stopping visitors from contacting you.
+          </Reveal>
+          <div className="hero-cta" style={{ marginTop: '1.75rem' }}>
+            <MagneticButton href={BOOKING_URL} external className="btn btn-primary">
+              <CalendarIcon />
+              Book my free review
+            </MagneticButton>
+          </div>
+        </div>
+      </PageHero>
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container contact-grid">
+          <div>
+            <Reveal as="h2" className="section-title">
+              What we check
+            </Reveal>
+            <ul className="check-list">
+              {REVIEW_CHECKS.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p className="section-note">The review happens on the call.</p>
+          </div>
+          <Reveal variants={fadeUp}>
+            <ContactForm variant="review" source="easypeezetech.com/free-website-review" />
+          </Reveal>
+        </div>
+      </section>
+    </>
+  )
+}
+
 export function Contact() {
   return (
     <>
