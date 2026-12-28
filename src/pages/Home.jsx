@@ -485,7 +485,8 @@ export default function Home() {
             ))}
           </div>
           <p className="section-note" style={{ marginTop: '1.25rem' }}>
-            More answers: <Link to="/faq">FAQ hub</Link>.
+            More answers: <Link to="/faq">FAQ hub</Link>. Learn{' '}
+            <Link to="/faq/seo-aeo-geo-explained/">how SEO, AEO and GEO differ</Link>.
           </p>
         </div>
       </section>

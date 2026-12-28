@@ -2786,6 +2786,14 @@ html.js-ready .band-visual.is-in {
   font-size: 1.25rem;
 }
 
+/* Phones: keep section headings and copy clear of the floating Book a call / Contact dock. */
+@media (max-width: 760px) {
+  .prose h2,
+  .prose p {
+    padding-right: 4.5rem;
+  }
+}
+
 .prose p,
 .prose li {
   color: var(--muted);
