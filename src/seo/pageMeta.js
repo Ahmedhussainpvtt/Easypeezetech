@@ -1,4 +1,4 @@
-import { BRAND, SITE, SERVICES, SOCIALS, TAGLINE } from '../data/site.js'
+import { BRAND, SITE, SERVICES, SOCIALS, TAGLINE, BOOKING_URL } from '../data/site.js'
 import faqData from '../data/faqTopics.js'
 import glossaryTerms from '../data/glossaryTerms.js'
 import { getService, SERVICE_SLUGS } from '../data/services.js'
@@ -129,6 +129,12 @@ export function metaForPath(pathname) {
       desc: `Transparent starting prices for website development, web apps, mobile apps, custom software, SEO and automation from ${BRAND}.`,
       keywords: 'software development cost India, website development cost India, mobile app cost India, SEO retainer India',
       crawl: `<h1>Pricing</h1><p>Transparent starting points for websites, apps, custom software, SEO and automation.</p>`,
+    },
+    '/free-website-review': {
+      title: `Free website review call | ${BRAND}`,
+      desc: `Book a short call and we'll review your current website live, covering speed, mobile, Google and AI search visibility, and what's stopping visitors from contacting you.`,
+      keywords: 'free website review, website speed check, mobile website review, Google and AI search visibility',
+      crawl: crawlFreeReview(),
     },
     '/contact': {
       title: `Contact | ${BRAND}`,
@@ -290,6 +296,7 @@ export function allSeoRoutes() {
     '/',
     '/about',
     '/pricing',
+    '/free-website-review',
     '/contact',
     '/blog',
     ...BLOG_POSTS.map((p) => `/blog/${p.slug}`),
@@ -348,6 +355,21 @@ function crawlHome() {
     .slice(0, 12)
     .map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`)
     .join('')}</section>`
+}
+
+function crawlFreeReview() {
+  return `<h1>Get a free website review call.</h1>
+<p>Book a short call and we'll review your current website live, covering speed, mobile, Google and AI search visibility, and what's stopping visitors from contacting you.</p>
+<h2>What we check</h2>
+<ul>
+<li>Speed</li>
+<li>Mobile experience</li>
+<li>Google search visibility</li>
+<li>AI search visibility</li>
+<li>What's stopping visitors from contacting you</li>
+</ul>
+<p><a href="${BOOKING_URL}">Book my free review</a></p>
+<p>The review happens on the call.</p>`
 }
 
 function crawlFaqHub() {
