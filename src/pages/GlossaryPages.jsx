@@ -62,6 +62,7 @@ export function GlossaryTerm() {
             <Link to="/glossary">Glossary</Link>
           </Reveal>
           <Reveal as="h1">{term.title}</Reveal>
+          {term.answer && <Reveal as="p">{term.answer}</Reveal>}
           <Reveal as="p">{term.short}</Reveal>
         </div>
       </PageHero>

@@ -2771,6 +2771,10 @@ html.js-ready .band-visual.is-in {
   font-size: 1rem;
 }
 
+.page-hero p + p {
+  margin-top: 0.75rem;
+}
+
 .prose {
   max-width: 720px;
 }
